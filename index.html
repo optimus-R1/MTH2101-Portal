@@ -19,7 +19,17 @@
     --dur:0.7s;
     --glow:rgba(255,255,255,0.5);
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
+  :root.dark{
+    --bg:#0a0a0a;
+    --panel:#171717;
+    --surface:#171717;
+    --border:#262626;
+    --ink:#f5f5f5;
+    --muted:#a3a3a3;
+    --soft:#737373;
+    --glow:rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;transition:background-color 0.4s var(--ease),color 0.4s var(--ease),border-color 0.4s var(--ease);}
   html{scroll-behavior:smooth;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -29,9 +39,12 @@
   }
   body.preload{overflow:hidden;}
   .container{max-width:900px;margin:0 auto;padding:40px 20px;opacity:0;animation:fadeIn 0.8s var(--ease) forwards;}
-  header{text-align:center;margin-bottom:72px;padding:0 4px;}
+  
+  /* Header & Theme Toggle */
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:72px;}
   .brand{font-size:2.6rem;letter-spacing:-0.03em;color:var(--ink);font-weight:700;display:block;animation:fadeInUp 0.9s var(--ease) both;}
   .brand em{font-style:normal;font-weight:400;color:var(--soft);}
+  .theme-toggle{background:var(--panel);border:1px solid var(--border);color:var(--ink);padding:8px 16px;border-radius:24px;cursor:pointer;font-weight:600;font-size:0.8rem;}
   .sub{color:var(--muted);font-size:1.08rem;margin-top:14px;animation:fadeInUp 0.9s var(--ease) both 0.12s;}
   .total{margin:24px 0 60px 0;font-size:1.2rem;color:var(--ink);font-weight:700;letter-spacing:-0.01em;animation:fadeInUp 0.9s var(--ease) both 0.24s;}
   .total b{color:#000;}
@@ -89,8 +102,11 @@
 <body class="preload">
 <div class="container">
   <header>
-    <span class="brand">MTH2101 <em>&middot; Solutions Portal</em></span>
-    <p class="sub">HIT, Kolkata &middot; 152 practice questions across 5 chapters &middot; Step-by-step, exam-centric solutions</p>
+    <div>
+      <span class="brand">MTH2101 <em>&middot; Solutions Portal</em></span>
+      <p class="sub">HIT, Kolkata &middot; 152 practice questions across 5 chapters &middot; Step-by-step, exam-centric solutions</p>
+    </div>
+    <button id="theme-toggle" class="theme-toggle">Toggle Dark Mode</button>
   </header>
   <div class="total">152 Questions &middot; 5 Chapters</div>
   <nav class="backbar"><a class="back" href="#" onclick="history.back();return false;">Return</a></nav>
@@ -142,6 +158,24 @@
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   document.body.classList.remove('preload');
+
+  // Theme Toggle logic
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  if(savedTheme === 'dark'){
+    root.classList.add('dark');
+    toggleBtn.textContent = 'Light Mode';
+  }
+  
+  toggleBtn.addEventListener('click', () => {
+    root.classList.toggle('dark');
+    const isDark = root.classList.contains('dark');
+    toggleBtn.textContent = isDark ? 'Light Mode' : 'Toggle Dark Mode';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+
   const observer=new IntersectionObserver((entries)=>{
     entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}});
   },{threshold:0.1,rootMargin:'0px 0px -80px 0px'});
