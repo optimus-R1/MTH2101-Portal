@@ -1,0 +1,390 @@
+{
+ "slug": "no-breath",
+ "title": "WHAT IF YOU NEVER NEEDED TO BREATHE?",
+ "fps": 30,
+ "total": 1850,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 42,
+   "t0": 0,
+   "t1": 42,
+   "line": "Bottom of the pool, one"
+  },
+  {
+   "shot": "S2",
+   "a": 42,
+   "b": 71,
+   "t0": 0,
+   "t1": 29,
+   "line": "hour down."
+  },
+  {
+   "shot": "S3",
+   "a": 71,
+   "b": 102,
+   "t0": 0,
+   "t1": 31,
+   "line": "No air."
+  },
+  {
+   "shot": "S4",
+   "a": 102,
+   "b": 134,
+   "t0": 0,
+   "t1": 32,
+   "line": "The kitchen's on fire."
+  },
+  {
+   "shot": "S5",
+   "a": 134,
+   "b": 175,
+   "t0": 0,
+   "t1": 41,
+   "line": "Smoke. You stroll"
+  },
+  {
+   "shot": "S6",
+   "a": 175,
+   "b": 217,
+   "t0": 0,
+   "t1": 42,
+   "line": "through. No air."
+  },
+  {
+   "shot": "S7",
+   "a": 217,
+   "b": 297,
+   "t0": 0,
+   "t1": 80,
+   "line": "Space. No suit. No air."
+  },
+  {
+   "shot": "S8",
+   "a": 297,
+   "b": 353,
+   "t0": 0,
+   "t1": 56,
+   "line": "Okay, that's unsettling."
+  },
+  {
+   "shot": "S9",
+   "a": 353,
+   "b": 415,
+   "t0": 0,
+   "t1": 62,
+   "line": "What if you never needed to breathe?"
+  },
+  {
+   "shot": "S10",
+   "a": 415,
+   "b": 531,
+   "t0": 0,
+   "t1": 116,
+   "line": "Freedivers train years for one breath. Ten minutes. You"
+  },
+  {
+   "shot": "S11",
+   "a": 531,
+   "b": 591,
+   "t0": 0,
+   "t1": 60,
+   "line": "never come up— and you never feel"
+  },
+  {
+   "shot": "S12",
+   "a": 591,
+   "b": 800,
+   "t0": 0,
+   "t1": 209,
+   "line": "the urge. That urge was never about oxygen. It's carbon dioxide— your body's alarm. Yours doesn't ring."
+  },
+  {
+   "shot": "S13",
+   "a": 800,
+   "b": 981,
+   "t0": 0,
+   "t1": 181,
+   "line": "One catch: your body still makes about a kilo of carbon dioxide every day. That's real. Maybe"
+  },
+  {
+   "shot": "S14",
+   "a": 981,
+   "b": 1115,
+   "t0": 0,
+   "t1": 134,
+   "line": "you sweat it out through your skin. Your skin swaps maybe one percent of what your lungs do."
+  },
+  {
+   "shot": "S15",
+   "a": 1115,
+   "b": 1222,
+   "t0": 0,
+   "t1": 107,
+   "line": "Frogs breathe that way. You're not a frog. Maybe the blood"
+  },
+  {
+   "shot": "S16",
+   "a": 1222,
+   "b": 1397,
+   "t0": 0,
+   "t1": 175,
+   "line": "handles it. It buffers, for a while— then a kilo a day turns it to soda. Acid. And"
+  },
+  {
+   "shot": "S17",
+   "a": 1397,
+   "b": 1535,
+   "t0": 0,
+   "t1": 138,
+   "line": "speech is spent air. No breath— no words. No smell."
+  },
+  {
+   "shot": "S18",
+   "a": 1535,
+   "b": 1706,
+   "t0": 0,
+   "t1": 171,
+   "line": "A mature tree eats about a kilo of carbon dioxide a day. You'd owe the forest seventeen trees. So"
+  },
+  {
+   "shot": "S19",
+   "a": 1706,
+   "b": 1850,
+   "t0": 0,
+   "t1": 144,
+   "line": "where does yours go?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium wide",
+   "key": 20,
+   "len": 42,
+   "first": 0,
+   "line": "Bottom of the pool, one",
+   "note": "the pool floor: Pip sits cross-legged on the tiles, perfectly still, eyes glinting cyan; sun shafts slant down from the bright surface above; a dive ring and a drain beside him; no bubbles from him"
+  },
+  {
+   "id": "S2",
+   "size": "macro insert",
+   "key": 16,
+   "len": 29,
+   "first": 42,
+   "line": "hour down.",
+   "note": "a fish drifts huge and unhurried past his motionless mitten, soft focus behind; one hour, and nothing moves"
+  },
+  {
+   "id": "S3",
+   "size": "close-up",
+   "key": 24,
+   "len": 31,
+   "first": 71,
+   "line": "No air.",
+   "note": "Pip's face in the blue: the eyes glint cyan, the NO AIR chip pops in; specks drift; he does not blink"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "key": 18,
+   "len": 32,
+   "first": 102,
+   "line": "The kitchen's on fire.",
+   "note": "the kitchen lit red-orange from a pan fire on the hob, smoke climbing the cabinets; Pip small in it, strolling in from the left"
+  },
+  {
+   "id": "S5",
+   "size": "medium",
+   "key": 26,
+   "len": 41,
+   "first": 134,
+   "line": "Smoke. You stroll",
+   "note": "Pip strolls past camera through the smoke, the cat carried low against his chest, tail flicking; his hoodie rim-lit by the fire"
+  },
+  {
+   "id": "S6",
+   "size": "macro insert",
+   "key": 20,
+   "len": 42,
+   "first": 175,
+   "line": "through. No air.",
+   "note": "the cat set down on the counter, huge in frame: alert, then it blinks and settles; the fire's orange glow soft behind"
+  },
+  {
+   "id": "S7",
+   "size": "wide",
+   "key": 24,
+   "len": 80,
+   "first": 217,
+   "line": "Space. No suit. No air.",
+   "note": "low orbit: the Earth's blue arc fills the lower left, the sun glaring from the right; Pip floats small between them, no suit, arms loose"
+  },
+  {
+   "id": "S8",
+   "size": "extreme close-up",
+   "key": 22,
+   "len": 56,
+   "first": 297,
+   "line": "Okay, that's unsettling.",
+   "note": "his face in the starlight, Earth-shine blue on one side, sun-warm on the other; the eyes glint; the calm is the unsettling part"
+  },
+  {
+   "id": "S9",
+   "size": "title, wide",
+   "key": 44,
+   "len": 62,
+   "first": 353,
+   "line": "What if you never needed to breathe?",
+   "note": "the premise over the dusk city: Pip on the parapet where the air is thinnest and it makes no difference"
+  },
+  {
+   "id": "S10",
+   "size": "wide, underwater",
+   "key": 40,
+   "len": 116,
+   "first": 415,
+   "line": "Freedivers train years for one breath. Ten minutes. You",
+   "note": "the freediver's rope dropping into the dark, depth tags every few metres; Pip glides down past it headfirst, unhurried; the surface light fades above"
+  },
+  {
+   "id": "S11",
+   "size": "close-up",
+   "key": 30,
+   "len": 60,
+   "first": 531,
+   "line": "never come up— and you never feel",
+   "note": "Pip serene in the blue, drifting back-first; the NO AIR chip reads URGE: 0; the calmest face in the episode"
+  },
+  {
+   "id": "S12",
+   "size": "schematic",
+   "key": 42,
+   "len": 209,
+   "first": 591,
+   "line": "the urge. That urge was never about oxygen. It's carbon dioxide— your body's alarm. Yours doesn't ring.",
+   "note": "the alarm that never rings: a small chest with a CO2 gauge that stays flat on zero, an alarm bell crossed out; O2 stays, the alarm is gone"
+  },
+  {
+   "id": "S13",
+   "size": "schematic",
+   "key": 48,
+   "len": 181,
+   "first": 800,
+   "line": "One catch: your body still makes about a kilo of carbon dioxide every day. That's real. Maybe",
+   "note": "the lungs in line drawing; CO2 dots stream from them and pile up with nowhere to go; the counter rolls to 1,000 G"
+  },
+  {
+   "id": "S14",
+   "size": "macro insert",
+   "key": 34,
+   "len": 134,
+   "first": 981,
+   "line": "you sweat it out through your skin. Your skin swaps maybe one percent of what your lungs do.",
+   "note": "theory one, the skin: a patch of Pip's mitten huge in frame, gold CO2 dots rising to it and bouncing off — one dot in a hundred slips through a pore"
+  },
+  {
+   "id": "S15",
+   "size": "insert, low angle",
+   "key": 26,
+   "len": 107,
+   "first": 1115,
+   "line": "Frogs breathe that way. You're not a frog. Maybe the blood",
+   "note": "the counter-argument, alive: a little frog on a branch, throat pulsing, breathing through its skin; Pip looks at it flat; you're not a frog"
+  },
+  {
+   "id": "S16",
+   "size": "schematic",
+   "key": 40,
+   "len": 175,
+   "first": 1222,
+   "line": "handles it. It buffers, for a while— then a kilo a day turns it to soda. Acid. And",
+   "note": "theory two, the blood: a vessel with the CO2 dots swirling in, the pH gauge sliding from the green into the red; buffers first, then soda"
+  },
+  {
+   "id": "S17",
+   "size": "close-up",
+   "key": 24,
+   "len": 138,
+   "first": 1397,
+   "line": "speech is spent air. No breath— no words. No smell.",
+   "note": "the quiet costs: Pip, mouth open on a word that never comes, a waveform drawn on and struck through; dust near his lips does not move"
+  },
+  {
+   "id": "S18",
+   "size": "wide",
+   "key": 34,
+   "len": 171,
+   "first": 1535,
+   "line": "A mature tree eats about a kilo of carbon dioxide a day. You'd owe the forest seventeen trees. So",
+   "note": "the bill: a big tree by a streetlamp in a dark park; the CO2 dots stream from Pip across the grass into the canopy, which drinks them"
+  },
+  {
+   "id": "S19",
+   "size": "wide, low angle",
+   "key": 44,
+   "len": 144,
+   "first": 1706,
+   "line": "where does yours go?",
+   "note": "the sun sinks into the roofs, the sky burns red; Pip stands small against it; nothing leaves him, ever"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flash",
+   "color": "#DDF2FF",
+   "o": 0.35,
+   "f": 81
+  },
+  {
+   "kind": "flash",
+   "color": "#FFD9A8",
+   "o": 0.3,
+   "f": 108
+  },
+  {
+   "kind": "flash",
+   "color": "#FFF3DC",
+   "f": 353
+  },
+  {
+   "kind": "flash",
+   "color": "#FFB0B0",
+   "o": 0.25,
+   "f": 791
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 6,
+   "f": 840
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 5,
+   "f": 1360
+  },
+  {
+   "kind": "flash",
+   "color": "#D8FFD0",
+   "o": 0.22,
+   "f": 1555
+  },
+  {
+   "kind": "flash",
+   "color": "#FFDDAA",
+   "o": 0.3,
+   "f": 1706
+  }
+ ],
+ "audio": {
+  "voiceVol": 0.8,
+  "sfxVol": 0.499,
+  "musicVol": 0.0962,
+  "voice": "no-breath/voice.wav",
+  "sfx": "no-breath/sfx.wav",
+  "music": "no-breath/music.wav"
+ }
+}

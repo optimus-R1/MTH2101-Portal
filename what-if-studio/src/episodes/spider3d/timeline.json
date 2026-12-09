@@ -1,0 +1,739 @@
+{
+ "slug": "spider3d",
+ "title": "SPIDER POWERS FOR ONE DAY",
+ "fps": 30,
+ "total": 2101,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 87,
+   "t0": 0,
+   "t1": 87,
+   "line": "What if you woke up with spider powers— for one day?"
+  },
+  {
+   "shot": "S1b",
+   "a": 87,
+   "b": 143,
+   "t0": 0,
+   "t1": 56,
+   "line": "Hands stick to everything. First"
+  },
+  {
+   "shot": "S2",
+   "a": 143,
+   "b": 247,
+   "t0": 0,
+   "t1": 104,
+   "line": "test: up the wall, across the ceiling. You dive out"
+  },
+  {
+   "shot": "S2b",
+   "a": 247,
+   "b": 260,
+   "t0": 0,
+   "t1": 13,
+   "line": "the window—"
+  },
+  {
+   "shot": "S3",
+   "a": 260,
+   "b": 288,
+   "t0": 0,
+   "t1": 28,
+   "line": "swinging over the whole"
+  },
+  {
+   "shot": "S3b",
+   "a": 288,
+   "b": 313,
+   "t0": 0,
+   "t1": 25,
+   "line": "street."
+  },
+  {
+   "shot": "S4",
+   "a": 313,
+   "b": 351,
+   "t0": 0,
+   "t1": 38,
+   "line": "Breakfast rules:"
+  },
+  {
+   "shot": "S4b",
+   "a": 351,
+   "b": 461,
+   "t0": 0,
+   "t1": 110,
+   "line": "sticky hands, a tingle for trouble, webs gone by midnight."
+  },
+  {
+   "shot": "S5",
+   "a": 461,
+   "b": 514,
+   "t0": 0,
+   "t1": 53,
+   "line": "School? You skip the line"
+  },
+  {
+   "shot": "S6",
+   "a": 514,
+   "b": 549,
+   "t0": 0,
+   "t1": 35,
+   "line": "and crawl the ceiling."
+  },
+  {
+   "shot": "S6b",
+   "a": 549,
+   "b": 609,
+   "t0": 0,
+   "t1": 60,
+   "line": "Teacher never looks up. Someone"
+  },
+  {
+   "shot": "S7",
+   "a": 609,
+   "b": 660,
+   "t0": 0,
+   "t1": 51,
+   "line": "trips. Tingle."
+  },
+  {
+   "shot": "S7b",
+   "a": 660,
+   "b": 766,
+   "t0": 0,
+   "t1": 106,
+   "line": "You catch the kid, the bag, the phone. One hand. PE:",
+   "look": "replay"
+  },
+  {
+   "shot": "S8",
+   "a": 766,
+   "b": 867,
+   "t0": 0,
+   "t1": 101,
+   "line": "you jump like the floor is lava. Rim. Net. The gym"
+  },
+  {
+   "shot": "S8b",
+   "a": 867,
+   "b": 950,
+   "t0": 0,
+   "t1": 83,
+   "line": "explodes. A cat up a tree? One web"
+  },
+  {
+   "shot": "S9",
+   "a": 950,
+   "b": 1011,
+   "t0": 0,
+   "t1": 61,
+   "line": "elevator, one happy cat, one"
+  },
+  {
+   "shot": "S9b",
+   "a": 1011,
+   "b": 1039,
+   "t0": 0,
+   "t1": 28,
+   "line": "fan club."
+  },
+  {
+   "shot": "S10",
+   "a": 1039,
+   "b": 1079,
+   "t0": 0,
+   "t1": 40,
+   "line": "Then you get home— and"
+  },
+  {
+   "shot": "S10b",
+   "a": 1079,
+   "b": 1186,
+   "t0": 0,
+   "t1": 107,
+   "line": "the house tells you everything. Webs on the ceiling. Webs on"
+  },
+  {
+   "shot": "S11",
+   "a": 1186,
+   "b": 1240,
+   "t0": 0,
+   "t1": 54,
+   "line": "the stairs. Webs sealing"
+  },
+  {
+   "shot": "S11b",
+   "a": 1240,
+   "b": 1302,
+   "t0": 0,
+   "t1": 62,
+   "line": "the fridge shut. The dog's wrapped like"
+  },
+  {
+   "shot": "S12",
+   "a": 1302,
+   "b": 1416,
+   "t0": 0,
+   "t1": 114,
+   "line": "a burrito. He's not even mad. Your hand? It sticks to"
+  },
+  {
+   "shot": "S13",
+   "a": 1416,
+   "b": 1447,
+   "t0": 0,
+   "t1": 31,
+   "line": "the door. Then"
+  },
+  {
+   "shot": "S13b",
+   "a": 1447,
+   "b": 1486,
+   "t0": 0,
+   "t1": 39,
+   "line": "the phone. Then your own"
+  },
+  {
+   "shot": "S13c",
+   "a": 1486,
+   "b": 1538,
+   "t0": 0,
+   "t1": 52,
+   "line": "hair. Mom finds a web"
+  },
+  {
+   "shot": "S14",
+   "a": 1538,
+   "b": 1587,
+   "t0": 0,
+   "t1": 49,
+   "line": "ball bigger than her head."
+  },
+  {
+   "shot": "S14b",
+   "a": 1587,
+   "b": 1657,
+   "t0": 0,
+   "t1": 70,
+   "line": "The cleanup list gets its own zip code."
+  },
+  {
+   "shot": "S15",
+   "a": 1657,
+   "b": 1733,
+   "t0": 0,
+   "t1": 76,
+   "line": "Midnight: the tingle stops, the webs"
+  },
+  {
+   "shot": "S15b",
+   "a": 1733,
+   "b": 1800,
+   "t0": 0,
+   "t1": 67,
+   "line": "dissolve, the ceiling lets you go."
+  },
+  {
+   "shot": "S16",
+   "a": 1800,
+   "b": 1830,
+   "t0": 0,
+   "t1": 30,
+   "line": "One day of powers,"
+  },
+  {
+   "shot": "S16b",
+   "a": 1830,
+   "b": 1899,
+   "t0": 0,
+   "t1": 69,
+   "line": "one week of cleanup. Worth it?"
+  },
+  {
+   "shot": "S17",
+   "a": 1899,
+   "b": 2101,
+   "t0": 0,
+   "t1": 202,
+   "line": "Tell me in the comments."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "close, the dark bedroom",
+   "key": 12,
+   "len": 87,
+   "first": 0,
+   "line": "What if you woke up with spider powers— for one day?",
+   "note": "he sleeps; a friendly cartoon spider lowers on its thread; the title stamps in over the moon-lit room"
+  },
+  {
+   "id": "S1b",
+   "size": "macro, the hand",
+   "key": 22,
+   "len": 56,
+   "first": 87,
+   "line": "Hands stick to everything. First",
+   "note": "the hand presses the wall and sticks with a squish; the tug fails"
+  },
+  {
+   "id": "S2",
+   "size": "wide, wall to ceiling",
+   "key": 40,
+   "len": 104,
+   "first": 143,
+   "line": "test: up the wall, across the ceiling. You dive out",
+   "note": "he climbs the wall and walks the whole ceiling upside down, lamp glow below, shadow planes"
+  },
+  {
+   "id": "S2b",
+   "size": "medium, the window",
+   "key": 8,
+   "len": 13,
+   "first": 247,
+   "line": "the window—",
+   "note": "curtains fly, the window bursts open, he dives out into the dawn"
+  },
+  {
+   "id": "S3",
+   "size": "wide, the swing",
+   "key": 16,
+   "len": 28,
+   "first": 260,
+   "line": "swinging over the whole",
+   "note": "the money shot: the web line arcs over the street at sunrise, cars tiny below"
+  },
+  {
+   "id": "S3b",
+   "size": "insert, street from above",
+   "key": 24,
+   "len": 25,
+   "first": 288,
+   "line": "street.",
+   "note": "looking down mid-swing: roofs, a bus stop, his shadow crossing the road"
+  },
+  {
+   "id": "S4",
+   "size": "close, breakfast",
+   "key": 26,
+   "len": 38,
+   "first": 313,
+   "line": "Breakfast rules:",
+   "note": "the juice glass sticks to his palm and lifts with the hand; worried face"
+  },
+  {
+   "id": "S4b",
+   "size": "insert, the rules",
+   "key": 95,
+   "len": 110,
+   "first": 351,
+   "line": "sticky hands, a tingle for trouble, webs gone by midnight.",
+   "note": "dark card, three glowing chips light up in turn: STICKY / TINGLE / MIDNIGHT; the spider mascot swings by"
+  },
+  {
+   "id": "S5",
+   "size": "wide, the school landing",
+   "key": 30,
+   "len": 53,
+   "first": 461,
+   "line": "School? You skip the line",
+   "note": "he swings in low over the departing yellow bus and lands in a crouch at the gate; kids gasp"
+  },
+  {
+   "id": "S6",
+   "size": "wide, classroom ceiling",
+   "key": 28,
+   "len": 35,
+   "first": 514,
+   "line": "and crawl the ceiling.",
+   "note": "he crawls upside-down along the ceiling past a queue of classmates below"
+  },
+  {
+   "id": "S6b",
+   "size": "macro, upside-down face",
+   "key": 28,
+   "len": 60,
+   "first": 549,
+   "line": "Teacher never looks up. Someone",
+   "note": "he peeks down at the lens, inverted, delighted; a chalk dust mote drifts"
+  },
+  {
+   "id": "S7",
+   "size": "wide, the trip",
+   "key": 36,
+   "len": 51,
+   "first": 609,
+   "line": "trips. Tingle.",
+   "note": "a kid trips mid-air: bag up, phone flying; the web line fires from off-screen"
+  },
+  {
+   "id": "S7b",
+   "size": "replay close, one hand",
+   "key": 34,
+   "len": 106,
+   "first": 660,
+   "line": "You catch the kid, the bag, the phone. One hand. PE:",
+   "note": "DRAMATIC REPLAY: everything lands in one hand - kid, bag, phone - with replay bars and a FICTIONAL tag"
+  },
+  {
+   "id": "S8",
+   "size": "wide, the jump",
+   "key": 56,
+   "len": 101,
+   "first": 766,
+   "line": "you jump like the floor is lava. Rim. Net. The gym",
+   "note": "a huge jump over the whole court, the rim bends, the net snaps back"
+  },
+  {
+   "id": "S8b",
+   "size": "medium, the roar",
+   "key": 26,
+   "len": 83,
+   "first": 867,
+   "line": "explodes. A cat up a tree? One web",
+   "note": "the bleachers burst up cheering, emoji and confetti planes at three depths"
+  },
+  {
+   "id": "S9",
+   "size": "wide, the cat tree",
+   "key": 40,
+   "len": 61,
+   "first": 950,
+   "line": "elevator, one happy cat, one",
+   "note": "a cat high on a branch, yowling; a web elevator platform rises to it"
+  },
+  {
+   "id": "S9b",
+   "size": "medium, the fan club",
+   "key": 24,
+   "len": 28,
+   "first": 1011,
+   "line": "fan club.",
+   "note": "the cat steps off happy; kids with phones cheer; heart bubbles at depth"
+  },
+  {
+   "id": "S10",
+   "size": "wide, dusk home",
+   "key": 34,
+   "len": 40,
+   "first": 1039,
+   "line": "Then you get home— and",
+   "note": "he swings in for the landing, stops, and his smile drops as the house looms"
+  },
+  {
+   "id": "S10b",
+   "size": "WIDE, the wrapped house",
+   "key": 44,
+   "len": 107,
+   "first": 1079,
+   "line": "the house tells you everything. Webs on the ceiling. Webs on",
+   "note": "the reveal: the whole house cocooned in webs like a gift, with a big red bow"
+  },
+  {
+   "id": "S11",
+   "size": "medium, webbed interior",
+   "key": 32,
+   "len": 54,
+   "first": 1186,
+   "line": "the stairs. Webs sealing",
+   "note": "the ceiling fan turns under a web sheet; the stairs are draped in strands"
+  },
+  {
+   "id": "S11b",
+   "size": "macro, the fridge",
+   "key": 26,
+   "len": 62,
+   "first": 1240,
+   "line": "the fridge shut. The dog's wrapped like",
+   "note": "the fridge door is sealed with a web X; a sticky note: DO NOT OPEN"
+  },
+  {
+   "id": "S12",
+   "size": "close, the burrito",
+   "key": 30,
+   "len": 114,
+   "first": 1302,
+   "line": "a burrito. He's not even mad. Your hand? It sticks to",
+   "note": "the dog wrapped in web like a burrito, happy face, tail tip wagging"
+  },
+  {
+   "id": "S13",
+   "size": "macro, the door",
+   "key": 28,
+   "len": 31,
+   "first": 1416,
+   "line": "the door. Then",
+   "note": "his hand stuck to the door handle; he tugs, the door creaks, he tugs again"
+  },
+  {
+   "id": "S13b",
+   "size": "macro, the phone",
+   "key": 24,
+   "len": 39,
+   "first": 1447,
+   "line": "the phone. Then your own",
+   "note": "the phone stuck to his palm; he shakes it, it wobbles like jelly"
+  },
+  {
+   "id": "S13c",
+   "size": "macro, the hair",
+   "key": 22,
+   "len": 52,
+   "first": 1486,
+   "line": "hair. Mom finds a web",
+   "note": "one strand of hair stuck to the sticky hand; he peels it, oops"
+  },
+  {
+   "id": "S14",
+   "size": "medium, mom",
+   "key": 34,
+   "len": 49,
+   "first": 1538,
+   "line": "ball bigger than her head.",
+   "note": "mom in the doorway holding a web ball bigger than her head; one eyebrow up"
+  },
+  {
+   "id": "S14b",
+   "size": "insert, the list",
+   "key": 40,
+   "len": 70,
+   "first": 1587,
+   "line": "The cleanup list gets its own zip code.",
+   "note": "the cleanup list scrolls and multiplies; the web kid shrinks next to it"
+  },
+  {
+   "id": "S15",
+   "size": "wide, midnight",
+   "key": 40,
+   "len": 76,
+   "first": 1657,
+   "line": "Midnight: the tingle stops, the webs",
+   "note": "the clock hits 12:00; every web on the house dissolves into dust; he slides down the wall"
+  },
+  {
+   "id": "S15b",
+   "size": "close, normal hands",
+   "key": 28,
+   "len": 67,
+   "first": 1733,
+   "line": "dissolve, the ceiling lets you go.",
+   "note": "he looks at his plain hands; the tingle is gone; the streetlight hums"
+  },
+  {
+   "id": "S16",
+   "size": "medium, the shrug",
+   "key": 26,
+   "len": 30,
+   "first": 1800,
+   "line": "One day of powers,",
+   "note": "in front of the half-clean house he shrugs: worth it?"
+  },
+  {
+   "id": "S16b",
+   "size": "insert, the choice",
+   "key": 44,
+   "len": 69,
+   "first": 1830,
+   "line": "one week of cleanup. Worth it?",
+   "note": "two glowing options at two depths: ONE DAY OF POWERS / ONE WEEK OF CLEANUP"
+  },
+  {
+   "id": "S17",
+   "size": "wide, end card",
+   "key": 50,
+   "len": 202,
+   "first": 1899,
+   "line": "Tell me in the comments.",
+   "note": "the end card rises: WORTH IT? / TELL ME IN THE COMMENTS / fictional note; the spider naps on a thread"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flash",
+   "color": "#FFE9C4",
+   "o": 0.5,
+   "f": 8
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 6,
+   "f": 209
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 7,
+   "f": 251
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE9C4",
+   "o": 0.4,
+   "f": 253
+  },
+  {
+   "kind": "flash",
+   "color": "#BFF3FF",
+   "o": 0.5,
+   "f": 266
+  },
+  {
+   "kind": "shake",
+   "len": 10,
+   "amp": 9,
+   "f": 266
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 5,
+   "f": 463
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE9C4",
+   "o": 0.35,
+   "f": 465
+  },
+  {
+   "kind": "flash",
+   "color": "#FFFFFF",
+   "o": 0.3,
+   "f": 553
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 5,
+   "f": 613
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 7,
+   "f": 664
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE27A",
+   "o": 0.45,
+   "f": 664
+  },
+  {
+   "kind": "shake",
+   "len": 10,
+   "amp": 9,
+   "f": 772
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE27A",
+   "o": 0.45,
+   "f": 772
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 7,
+   "f": 825
+  },
+  {
+   "kind": "flash",
+   "color": "#FFD9A8",
+   "o": 0.5,
+   "f": 873
+  },
+  {
+   "kind": "flash",
+   "color": "#BFF3FF",
+   "o": 0.4,
+   "f": 954
+  },
+  {
+   "kind": "flash",
+   "color": "#FFD9E8",
+   "o": 0.35,
+   "f": 988
+  },
+  {
+   "kind": "flash",
+   "color": "#9BF2FF",
+   "o": 0.3,
+   "f": 1055
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 6,
+   "f": 1083
+  },
+  {
+   "kind": "flash",
+   "color": "#FFFFFF",
+   "o": 0.35,
+   "f": 1085
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE27A",
+   "o": 0.3,
+   "f": 1306
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 5,
+   "f": 1422
+  },
+  {
+   "kind": "shake",
+   "len": 5,
+   "amp": 4,
+   "f": 1490
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE27A",
+   "o": 0.35,
+   "f": 1544
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 6,
+   "f": 1661
+  },
+  {
+   "kind": "flash",
+   "color": "#9BF2FF",
+   "o": 0.35,
+   "f": 1661
+  },
+  {
+   "kind": "flash",
+   "color": "#FFFFFF",
+   "o": 0.3,
+   "f": 1737
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE9C4",
+   "o": 0.4,
+   "f": 1877
+  }
+ ],
+ "audio": {
+  "voice": "spider3d/voice.wav",
+  "sfx": "spider3d/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.3297,
+  "music": "spider3d/music.wav",
+  "musicVol": 0.1055
+ }
+}

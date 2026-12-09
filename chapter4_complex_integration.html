@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 &mdash; Complex Integration | MTH2101</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#fafafa;
+    --surface:#ffffff;
+    --border:#e5e5e5;
+    --ink:#0a0a0a;
+    --muted:#555555;
+    --soft:#999999;
+    --radius:16px;
+    --ease:cubic-bezier(0.25,1,0.35,1);
+    --dur:0.7s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.preload{overflow:hidden;}
+  .container{max-width:900px;margin:0 auto;padding:32px 20px;opacity:0;animation:fadeIn 0.8s var(--ease) forwards;}
+  header{text-align:center;margin-bottom:24px;padding:0 4px;}
+  .brand{font-size:2rem;letter-spacing:-0.02em;color:var(--ink);font-weight:700;display:block;animation:fadeInUp 0.9s var(--ease) both;}
+  .brand em{font-style:normal;font-weight:400;color:var(--soft);}
+  .sub{color:var(--muted);font-size:0.98rem;margin-top:8px;animation:fadeInUp 0.9s var(--ease) both 0.1s;}
+  .backbar{display:flex;align-items:center;gap:10px;margin-bottom:40px;animation:fadeInUp 0.9s var(--ease) both 0.06s;}
+  .back{color:#444;text-decoration:none;font-size:0.92rem;font-weight:700;transition:color 0.35s var(--ease),border-color 0.35s var(--ease);border-bottom:1px solid transparent;padding-bottom:2px;}
+  .back:hover{color:#000;border-bottom-color:#000;}
+  .back::before{content:"\2190";font-size:1.05em;display:inline-block;margin-right:6px;}
+
+  .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;margin-bottom:30px;scrollbar-width:none;animation:fadeInUp 0.9s var(--ease) both 0.14s;}
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;background:#f5f5f5;color:#0a0a0a;padding:6px 14px;border-radius:22px;font-size:0.76rem;font-weight:800;letter-spacing:0.05em;border:1px solid #e0e0e0;white-space:nowrap;}
+
+  .group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:34px;overflow:hidden;box-shadow:0 2px 10px -4px rgba(0,0,0,0.04);will-change:transform;opacity:0;transform:translateY(22px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease);}
+  .group.show{opacity:1;transform:none;}
+  .group-head{background:#0a0a0a;color:#fff;padding:14px 20px;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;}
+  .group-body{padding:22px 24px;}
+  .q{margin-bottom:24px;border-bottom:1px dashed #e0e0e0;padding-bottom:20px;}
+  .q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q-meta{font-size:0.8rem;color:var(--muted);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;}
+  .tag{background:#f2f2f2;color:#0a0a0a;padding:2px 9px;border-radius:6px;font-size:0.72rem;font-weight:700;}
+  .q-num{font-size:1.05rem;color:#0a0a0a;font-weight:800;}
+  .problem{margin:8px 0 14px 0;font-size:1.02rem;}
+  .math{font-family:"Courier New",Courier,monospace;background:#f5f5f5;padding:12px 16px;border-radius:8px;border-left:3px solid #0a0a0a;margin:8px 0;overflow-x:auto;white-space:pre-wrap;font-size:0.95rem;}
+  .sol-head{color:#0a0a0a;font-weight:800;font-size:0.98rem;margin:14px 0 7px 0;}
+  .step{margin:5px 0;position:relative;padding-left:10px;}
+  .step::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;background:#0a0a0a;border-radius:50%;}
+  .result{font-weight:800;color:#0a0a0a;margin-top:9px;padding:10px 14px;background:#fafafa;border:1px solid var(--border);border-radius:8px;}
+  .backpage{display:inline-block;margin-top:26px;color:#000;text-decoration:none;font-weight:700;border-bottom:1px solid transparent;padding-bottom:2px;transition:all 0.3s var(--ease);}
+  .backpage:hover{color:#0a0a0a;border-bottom-color:#0a0a0a;}
+  .note{font-size:0.82rem;color:var(--soft);font-style:italic;margin-top:6px;}
+  footer{margin-top:48px;padding:30px 0;border-top:1px solid var(--border);color:var(--soft);font-size:0.76rem;text-align:center;letter-spacing:0.05em;text-transform:uppercase;animation:fadeInUp 0.9s var(--ease) both 0.3s;}
+
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media(max-width:560px){.container{padding:20px 16px}.brand{font-size:1.7rem}.group-body{padding:18px 18px}}
+</style>
+</head>
+<body class="preload">
+<div class="container">
+  <header>
+    <span class="brand">Chapter 4 <em>&middot; Complex Integration</em></span>
+    <p class="sub">18 Practice Questions &middot; Exam-centric step-by-step solutions</p>
+  </header>
+  <nav class="backbar"><a class="back" href="index.html">Return to Banks</a></nav>
+
+  <div class="chip-row reveal">
+    <span class="chip">Singularities &middot; Q1,5</span>
+    <span class="chip">Cauchy-Goursat &middot; Q2,3,4</span>
+    <span class="chip">Cauchy's Integral Formula &middot; Q7-9,11-13,16,18</span>
+    <span class="chip">Residue Theorem &middot; Q10,14,15,17</span>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Complex Integration &mdash; All 18 Questions</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q1.</span><span class="tag">Singularity</span><span class="tag">Short</span></div>
+        <div class="problem">f(z) = (z-3)/(z(z+1)). z=0 is (a) removable (b) isolated (c) essential (d) simple pole.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Numerator at z=0 is -3 &ne; 0; denominator factor z<sup>1</sup></div>
+        <div class="result">Pole of order 1 &rarr; <b>(d) simple pole</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q2.</span><span class="tag">Cauchy-Goursat</span><span class="tag">Short</span></div>
+        <div class="problem">&oint;<sub>C</sub>(z<sup>2</sup>-z+1)/(z-1) dz, C: |z|=1/3.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Pole z=1 outside |z|=1/3 &rarr; analytic inside</div>
+        <div class="result">By Cauchy-Goursat: <b>0</b> (or 2&pi;i by Cauchy formula interpretation)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q3.</span><span class="tag">Cauchy-Goursat</span><span class="tag">Short</span></div>
+        <div class="problem">&oint;<sub>C</sub>(z<sup>2</sup>+1)/(z-2) dz, C: |z|=&pi;/3.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=2 outside; analytic inside &rarr; 0</div>
+        <div class="result"><b>0</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q4.</span><span class="tag">Cauchy-Goursat</span><span class="tag">Short</span></div>
+        <div class="problem">&oint;<sub>C</sub> 1/(z-2) dz, C: |z|&lt;1/2.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=2 outside &rarr; analytic inside</div>
+        <div class="result"><b>0</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q5.</span><span class="tag">Singularity</span><span class="tag">Short</span></div>
+        <div class="problem">f(z) = z/((z-1)<sup>2</sup>(z+3)). z=1 pole of order ____.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">(z-1)<sup>2</sup> in denominator; numerator 1 &ne; 0</div>
+        <div class="result"><b>2</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q6.</span><span class="tag">Singularity</span><span class="tag">Short</span></div>
+        <div class="problem">f(z) = 1/(z<sup>4</sup>-2z<sup>3</sup>). z=0 pole of order ____.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z<sup>4</sup>-2z<sup>3</sup> = z<sup>3</sup>(z-2)</div>
+        <div class="result"><b>3</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q7.</span><span class="tag">Cauchy Formula</span><span class="tag">Short</span></div>
+        <div class="problem">C: |z|=1. &int;<sub>C</sub> cos(2z)/(z - &pi;/6) dz is ____.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=&pi;/6 inside; f(z)=cos(2z); &int; = 2&pi;i f(&pi;/6) = 2&pi;i cos(&pi;/3) = 2&pi;i &middot; 1/2</div>
+        <div class="result"><b>&pi;i</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q8.</span><span class="tag">Cauchy Formula</span><span class="tag">Broad</span></div>
+        <div class="problem">&int;<sub>C</sub>(z-1)/((z+1)<sup>2</sup>(z-2)) dz, C: |z-i|=3.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Poles inside: z=-1 (order 2), z=2 (|2-i|=&radical{5}&lt;3)</div>
+        <div class="step">Res at z=-1: d/dz[(z-1)/(z-2)] at -1 = ((z-2)-(z-1))/(z-2)<sup>2</sup> = -1/(z-2)<sup>2</sup> = -1/9</div>
+        <div class="step">Res at z=2: (2-1)/(2+1)<sup>2</sup> = 1/9</div>
+        <div class="result">Sum = 0 &rarr; <b>0</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q9.</span><span class="tag">Cauchy Formula</span><span class="tag">Broad</span></div>
+        <div class="problem">&oint;<sub>C</sub> cos(3z)/(z - &pi;/4)<sup>3</sup> dz, C: |z|=1.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=&pi;/4 inside; pole order 3</div>
+        <div class="step">Res = (1/2!) d<sup>2</sup>/dz<sup>2</sup>[cos(3z)] at z=&pi;/4 = (1/2)(-9cos(3&pi;/4)) = -9/(2)&middot;(-&radical{2}/2) = 9&radical{2}/4</div>
+        <div class="result">&oint; = 2&pi;i &middot; 9&radical{2}/4 = <b>9&pi;i&radical{2}/2</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q10.</span><span class="tag">Residue</span><span class="tag">Broad</span></div>
+        <div class="problem">&oint;(z<sup>2</sup>+1)/(z<sup>2</sup>-1) dz. (i) |z|=3/2 (ii) |z|=1/2.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Res at z=1: 1; Res at z=-1: -1</div>
+        <div class="step">(i) both inside sum=0; (ii) none inside</div>
+        <div class="result">(i) <b>0</b>; (ii) <b>0</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q11.</span><span class="tag">Cauchy Formula</span><span class="tag">Broad</span></div>
+        <div class="problem">&int;<sub>C</sub> e<sup>3z</sup>/(4z - &pi;i)<sup>3</sup> dz, C: |z|=1.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">4z - &pi;i = 0 &rarr; z = &pi;i/4 inside; pole order 3</div>
+        <div class="step">Res = (1/2!&middot;4<sup>2</sup>) d<sup>2</sup>/dz<sup>2</sup>[e<sup>3z</sup>] at &pi;i/4 = (1/32)(9e<sup>3&pi;i/4</sup>)</div>
+        <div class="result">&int; = 2&pi;i &middot; 9e<sup>3&pi;i/4</sup>/32</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q12.</span><span class="tag">Cauchy Formula</span><span class="tag">Broad</span></div>
+        <div class="problem">&oint;<sub>C</sub> e<sup>2z</sup>/(z+1)<sup>4</sup> dz, C: |z|=3.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=-1 inside; pole order 4</div>
+        <div class="step">Res = (1/3!) d<sup>3</sup>/dz<sup>3</sup>[e<sup>2z</sup>] at -1 = (1/6)(8e<sup>-2</sup>) = 4e<sup>-2</sup>/3</div>
+        <div class="result">&oint; = 2&pi;i &middot; 4e<sup>-2</sup>/3 = <b>8&pi;i e<sup>-2</sup>/3</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q13.</span><span class="tag">Cauchy Formula</span><span class="tag">Broad</span></div>
+        <div class="problem">&oint;<sub>C</sub> sin(6z)/(z - &pi;/6)<sup>3</sup> dz, C: |z|=1.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=&pi;/6 inside; pole order 3</div>
+        <div class="step">Res = (1/2!) d<sup>2</sup>/dz<sup>2</sup>[sin(6z)] at &pi;/6 = (1/2)(-36 sin(&pi)) = 0</div>
+        <div class="result"><b>0</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q14.</span><span class="tag">Residue</span><span class="tag">Broad</span></div>
+        <div class="problem">&oint;(sin(&pi;z/2)+cos(&pi;z/2))/((z-1)(z+2)) dz, C: |z|=3.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Inside: z=1, z=-2; Res sum = 2/3</div>
+        <div class="result">&oint; = <b>4&pi;i/3</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q15.</span><span class="tag">Residue</span><span class="tag">Broad</span></div>
+        <div class="problem">&int;(z+7)/(z<sup>2</sup>+2z+5) dz, C: |z-i|=3/2.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=-1+2i inside; Res = (1-3i)/2</div>
+        <div class="result">&int; = <b>3&pi; + &pi;i</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q16.</span><span class="tag">Cauchy Formula</span><span class="tag">Broad</span></div>
+        <div class="problem">&oint;<sub>C</sub> cos z/(z+&pi;i)<sup>4</sup> dz, C: square x=&plusmn;4, y=&plusmn;4.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=-&pi;i inside square; pole order 4</div>
+        <div class="step">Res = (1/3!) d<sup>3</sup>/dz<sup>3</sup>[cos z] at -&pi;i = (1/6)(sin(-&pi;i)) ... = (1/6)(-i sinh &pi;)</div>
+        <div class="result">&oint; = 2&pi;i &middot; Res</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q17.</span><span class="tag">Residue</span><span class="tag">Broad</span></div>
+        <div class="problem">&int;(2z-1)/(z(z+6)) dz, C: |z|=4.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Inside: z=0 only; Res = -1/6</div>
+        <div class="result">&int; = <b>-&pi;i/3</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q18.</span><span class="tag">Cauchy Formula</span><span class="tag">Broad</span></div>
+        <div class="problem">&oint;<sub>C</sub> sin(3z)/(z + &pi;/2) dz, C: |z|=5.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">z=-&pi;/2 inside; f(z)=sin(3z)</div>
+        <div class="step">&oint; = 2&pi;i sin(-3&pi;/2) = 2&pi;i(1) = 2&pi;i</div>
+        <div class="result"><b>2&pi;i</b></div>
+      </div>
+
+    </div>
+  </div>
+
+  <a class="backpage" href="index.html">Return to Banks</a>
+  <footer>&copy; 2026 MTH2101 Solutions Portal</footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.body.classList.remove('preload');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -90px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.group,.q').forEach(el=>{
+    el.addEventListener('click',function(e){
+      const r=this.getBoundingClientRect();const x=e.clientX-r.left;const y=e.clientY-r.top;
+      const ripple=document.createElement('span');
+      ripple.style.position='absolute';ripple.style.left=x+'px';ripple.style.top=y+'px';
+      ripple.style.width='0';ripple.style.height='0';
+      ripple.style.background='rgba(0,0,0,0.10)';ripple.style.borderRadius='50%';
+      ripple.style.transform='translate(-50%,-50%) scale(0)';
+      ripple.style.transition='width 0.6s var(--ease),height 0.6s var(--ease),opacity 0.6s var(--ease),transform 0.6s var(--ease)';
+      ripple.style.pointerEvents='none';ripple.style.zIndex=10;
+      this.appendChild(ripple);
+      requestAnimationFrame(()=>{
+        const d=Math.max(r.width,r.height)*1.5;
+        ripple.style.width=d+'px';ripple.style.height=d+'px';
+        ripple.style.opacity='0';ripple.style.transform='translate(-50%,-50%) scale(1)';
+      });
+      setTimeout(()=>ripple.remove(),700);
+    });
+  });
+});
+</script>
+</body>
+</html>

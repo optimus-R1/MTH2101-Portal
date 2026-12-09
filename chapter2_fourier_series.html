@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 &mdash; Fourier Series | MTH2101</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#fafafa;
+    --surface:#ffffff;
+    --border:#e5e5e5;
+    --ink:#0a0a0a;
+    --muted:#555555;
+    --soft:#999999;
+    --radius:16px;
+    --ease:cubic-bezier(0.25,1,0.35,1);
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+    --dur:0.7s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.preload{overflow:hidden;}
+  .container{max-width:900px;margin:0 auto;padding:32px 20px;opacity:0;animation:fadeIn 0.8s var(--ease) forwards;}
+  header{text-align:center;margin-bottom:24px;padding:0 4px;}
+  .brand{font-size:2rem;letter-spacing:-0.02em;color:var(--ink);font-weight:700;display:block;animation:fadeInUp 0.9s var(--ease) both;}
+  .brand em{font-style:normal;font-weight:400;color:var(--soft);}
+  .sub{color:var(--muted);font-size:0.98rem;margin-top:8px;animation:fadeInUp 0.9s var(--ease) both 0.1s;}
+  .backbar{display:flex;align-items:center;gap:10px;margin-bottom:40px;animation:fadeInUp 0.9s var(--ease) both 0.06s;}
+  .back{color:#444;text-decoration:none;font-size:0.92rem;font-weight:700;transition:color 0.35s var(--ease),border-color 0.35s var(--ease);border-bottom:1px solid transparent;padding-bottom:2px;}
+  .back:hover{color:#000;border-bottom-color:#000;}
+  .back::before{content:"\2190";font-size:1.05em;display:inline-block;margin-right:6px;}
+
+  .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;margin-bottom:30px;scrollbar-width:none;animation:fadeInUp 0.9s var(--ease) both 0.14s;}
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;background:#f5f5f5;color:#0a0a0a;padding:6px 14px;border-radius:22px;font-size:0.76rem;font-weight:800;letter-spacing:0.05em;border:1px solid #e0e0e0;white-space:nowrap;}
+
+  .group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:34px;overflow:hidden;box-shadow:0 2px 10px -4px rgba(0,0,0,0.04);will-change:transform;opacity:0;transform:translateY(22px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease);}
+  .group.show{opacity:1;transform:none;}
+  .group-head{background:#0a0a0a;color:#fff;padding:14px 20px;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;}
+  .group-body{padding:22px 24px;}
+  .q{margin-bottom:24px;border-bottom:1px dashed #e0e0e0;padding-bottom:20px;}
+  .q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q-meta{font-size:0.8rem;color:var(--muted);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;}
+  .tag{background:#f2f2f2;color:#0a0a0a;padding:2px 9px;border-radius:6px;font-size:0.72rem;font-weight:700;}
+  .q-num{font-size:1.05rem;color:#0a0a0a;font-weight:800;}
+  .problem{margin:8px 0 14px 0;font-size:1.02rem;}
+  .math{font-family:"Courier New",Courier,monospace;background:#f5f5f5;padding:12px 16px;border-radius:8px;border-left:3px solid #0a0a0a;margin:8px 0;overflow-x:auto;white-space:pre-wrap;font-size:0.95rem;}
+  .sol-head{color:#0a0a0a;font-weight:800;font-size:0.98rem;margin:14px 0 7px 0;}
+  .step{margin:5px 0;position:relative;padding-left:10px;}
+  .step::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;background:#0a0a0a;border-radius:50%;}
+  .result{font-weight:800;color:#0a0a0a;margin-top:9px;padding:10px 14px;background:#fafafa;border:1px solid var(--border);border-radius:8px;}
+  .backpage{display:inline-block;margin-top:26px;color:#000;text-decoration:none;font-weight:700;border-bottom:1px solid transparent;padding-bottom:2px;transition:all 0.3s var(--ease);}
+  .backpage:hover{color:#0a0a0a;border-bottom-color:#0a0a0a;}
+  .note{font-size:0.82rem;color:var(--soft);font-style:italic;margin-top:6px;}
+  footer{margin-top:48px;padding:30px 0;border-top:1px solid var(--border);color:var(--soft);font-size:0.76rem;text-align:center;letter-spacing:0.05em;text-transform:uppercase;animation:fadeInUp 0.9s var(--ease) both 0.3s;}
+
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media(max-width:560px){.container{padding:20px 16px}.brand{font-size:1.7rem}.group-body{padding:18px 18px}}
+</style>
+</head>
+<body class="preload">
+<div class="container">
+  <header>
+    <span class="brand">Chapter 2 <em>&middot; Fourier Series</em></span>
+    <p class="sub">42 Practice Questions &middot; Exam-centric step-by-step solutions</p>
+  </header>
+  <nav class="backbar"><a class="back" href="index.html">Return to Banks</a></nav>
+
+  <div class="chip-row reveal">
+    <span class="chip">A: Orthogonality &middot; Q1-7</span>
+    <span class="chip">B: Radius of Convergence &middot; Q8-14</span>
+    <span class="chip">C: Series Determination &middot; Q15-21</span>
+    <span class="chip">D: Proof of Identity &middot; Q22-28</span>
+    <span class="chip">E: Half Range Series &middot; Q29-35</span>
+    <span class="chip">F: Parseval &middot; Q36-42</span>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group A &mdash; Orthogonality (Q1-7)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q1.</span><span class="tag">Orthogonality</span><span class="tag">Broad</span></div>
+        <div class="problem">Show that { sin(nx), cos(nx) : n &in; N } are orthogonal on [-&pi;, &pi;].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">&int;<sub>-&pi;</sub><sup>&pi;</sup> sin(mx) sin(nx) dx = 0 (m&ne;n)</div>
+        <div class="step">&int;<sub>-&pi;</sub><sup>&pi;</sup> cos(mx) cos(nx) dx = 0 (m&ne;n)</div>
+        <div class="step">&int;<sub>-&pi;</sub><sup>&pi;</sup> sin(mx) cos(nx) dx = 0 (odd integrand)</div>
+        <div class="result">All pairs orthogonal on [-&pi;, &pi;]</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q2.</span><span class="tag">Orthogonality</span><span class="tag">Broad</span></div>
+        <div class="problem">f<sub>1</sub>(x)=e<sup>x</sup>/x<sup>101</sup>, f<sub>2</sub>(x)=e<sup>-x</sup>(x<sup>12</sup>+1) orthogonal on [-1,1].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">&int;<sub>-1</sub><sup>1</sup> f<sub>1</sub> f<sub>2</sub> dx = &int;<sub>-1</sub><sup>1</sup> (x<sup>12</sup>+1)/x<sup>101</sup> dx = &int;(x<sup>-89</sup>+x<sup>-101</sup>)dx</div>
+        <div class="step">Integrand is odd &rarr; integral over symmetric interval = 0</div>
+        <div class="result">Orthogonal (&int;f<sub>1</sub>f<sub>2</sub>=0)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q3.</span><span class="tag">Orthogonality</span><span class="tag">Broad</span></div>
+        <div class="problem">f<sub>1</sub>(x)=x<sup>2</sup>, f<sub>2</sub>(x)=x<sup>4</sup>-3/7 orthogonal on [-1,1].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">&int;<sub>-1</sub><sup>1</sup> x<sup>2</sup>(x<sup>4</sup>-3/7) dx = &int;<sub>-1</sub><sup>1</sup> (x<sup>6</sup> - 3x<sup>2</sup>/7) dx</div>
+        <div class="step">= [x<sup>7</sup>/7 - x<sup>3</sup>/7]<sub>-1</sub><sup>1</sup> = (1/7-1/7) - (-1/7+1/7) = 0</div>
+        <div class="result">Orthogonal</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q4.</span><span class="tag">Orthogonality</span><span class="tag">Broad</span></div>
+        <div class="problem">Determine c such that f<sub>1</sub>(x)=x and f<sub>2</sub>(x)=x<sup>2</sup>-c are orthogonal on [-1,1].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">&int;<sub>-1</sub><sup>1</sup> x(x<sup>2</sup>-c) dx = &int;<sub>-1</sub><sup>1</sup> (x<sup>3</sup> - cx) dx</div>
+        <div class="step">x<sup>3</sup> and cx are odd &rarr; integral = 0 for any c</div>
+        <div class="result">Any real value of c works</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q5.</span><span class="tag">Orthogonality</span><span class="tag">Broad</span></div>
+        <div class="problem">Show {1, 2x-1, 6x<sup>2</sup>-6x+1} orthogonal on [0,1].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">&int;<sub>0</sub><sup>1</sup>(2x-1)dx = [x<sup>2</sup>-x]<sub>0</sub><sup>1</sup> = 0</div>
+        <div class="step">&int;<sub>0</sub><sup>1</sup>(6x<sup>2</sup>-6x+1)dx = [2x<sup>3</sup>-3x<sup>2</sup>+x]<sub>0</sub><sup>1</sup> = 0</div>
+        <div class="step">&int;<sub>0</sub><sup>1</sup>(2x-1)(6x<sup>2</sup>-6x+1)dx = 0</div>
+        <div class="result">Orthogonal set (shifted Legendre)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q6.</span><span class="tag">Orthogonality</span><span class="tag">Broad</span></div>
+        <div class="problem">Show { x, (4x-3)x, (10x<sup>2</sup>-12x+3)x } orthogonal on [0,1].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">f<sub>1</sub>=x, f<sub>2</sub>=4x<sup>2</sup>-3x, f<sub>3</sub>=10x<sup>3</sup>-12x<sup>2</sup>+3x</div>
+        <div class="step">All pairwise integrals &int;<sub>0</sub><sup>1</sup>f<sub>i</sub>f<sub>j</sub>dx = 0</div>
+        <div class="result">Orthogonal set</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q7.</span><span class="tag">Orthogonality</span><span class="tag">Broad</span></div>
+        <div class="problem">Show { e<sup>int</sup> } is orthogonal on [0, 2&pi;].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">&int;<sub>0</sub><sup>2&pi;</sup> e<sup>imt</sup> e<sup>-int</sup> dt = &int;<sub>0</sub><sup>2&pi;</sup> e<sup>i(m-n)t</sup> dt = 0 for m&ne;n</div>
+        <div class="result">Orthogonal (complex exponentials)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group B &mdash; Radius of Convergence (Q8-14)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q8.</span><span class="tag">Radius</span><span class="tag">Broad</span></div>
+        <div class="problem">ROC of 1 + x/2 + (1&middot;3)/(2&middot;4)x<sup>2</sup> + &hellip;</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>n</sub> = (2n)!/(2<sup>2n</sup>(n!)<sup>2</sup>); lim|a<sub>n+1</sub>/a<sub>n</sub>| = 1</div>
+        <div class="result">ROC = 1</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q9.</span><span class="tag">Radius</span><span class="tag">Broad</span></div>
+        <div class="problem">ROC of x + 2<sup>2</sup>x<sup>2</sup>/2! + 3<sup>3</sup>x<sup>3</sup>/3! + &hellip;</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>n</sub>=n<sup>n</sup>/n!; ratio &rarr; |x|e; converges when |x|e&lt;1</div>
+        <div class="result">ROC = 1/e</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q10.</span><span class="tag">Radius</span><span class="tag">Broad</span></div>
+        <div class="problem">ROC of x + x<sup>2</sup>/2<sup>2</sup> + 2!x<sup>3</sup>/3<sup>3</sup> + &hellip;</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>n</sub>=(n-1)!/n<sup>n</sup>; ratio &rarr; e<sup>-1</sup>|x|</div>
+        <div class="result">ROC = e</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q11.</span><span class="tag">Radius</span><span class="tag">Broad</span></div>
+        <div class="problem">ROC of x - x<sup>3</sup>/3! + x<sup>5</sup>/5! - &hellip; (sin x)</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">sin x is entire &rarr; converges for all x</div>
+        <div class="result">ROC = &infin;</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q12.</span><span class="tag">Radius</span><span class="tag">Broad</span></div>
+        <div class="problem">ROC of 1 + x<sup>2</sup> + (x<sup>2</sup>)<sup>2</sup> + &hellip;</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Geometric in x<sup>2</sup>; |x<sup>2</sup>|&lt;1 &rarr; |x|&lt;1</div>
+        <div class="result">ROC = 1</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q13.</span><span class="tag">Radius</span><span class="tag">Broad</span></div>
+        <div class="problem">ROC of &sum;(-1)<sup>n-1</sup>x<sup>n</sup>/n (log(1+x))</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Ratio &rarr; 1</div>
+        <div class="result">ROC = 1</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q14.</span><span class="tag">Radius</span><span class="tag">Broad</span></div>
+        <div class="problem">ROC of &sum;(2n)!/(n!)<sup>3</sup> x<sup>n</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Ratio &rarr; 4</div>
+        <div class="result">ROC = 1/4</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group C &mdash; Determination of Fourier Series (Q15-21)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q15.</span><span class="tag">Series</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = x - x<sup>2</sup> on [-&pi;, &pi;].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>0</sub> = -&pi;<sup>2</sup>/3; a<sub>n</sub> = -4(-1)<sup>n</sup>/n<sup>2</sup>; b<sub>n</sub> = -2(-1)<sup>n</sup>/n</div>
+        <div class="result">f(x) ~ -&pi;<sup>2</sup>/3 - &sum;4(-1)<sup>n</sup>cos(nx)/n<sup>2</sup> - &sum;2(-1)<sup>n</sup>sin(nx)/n</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q16.</span><span class="tag">Series</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = |sin x| on [-&pi;, &pi;].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Even, b<sub>n</sub>=0; a<sub>0</sub>=4/&pi;; a<sub>n</sub> = -4/(&pi;(n<sup>2</sup>-1)) for even n, 0 for odd</div>
+        <div class="result">|sin x| = 2/&pi; - &frac4;&pi;&sum;cos(2nx)/(4n<sup>2</sup>-1)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q17.</span><span class="tag">Series</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = |x| + sin x on [-&pi;, &pi;].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">|x| even, sin x odd &rarr; add the two series</div>
+        <div class="result">f(x) = &pi;/2 + sin x - (4/&pi;)&sum;<sub>k</sub>cos((2k-1)x)/(2k-1)<sup>2</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q18.</span><span class="tag">Series</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = { &pi;-x, -&pi;&le;x&le;0; x-&pi;, 0&lt;x&le;&pi; }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Odd function; b<sub>n</sub> = 2(1-(-1)<sup>n</sup>)/n</div>
+        <div class="result">b<sub>n</sub> = 4/n (n odd), 0 (n even); f(x) = 4&sum;<sub>k=0</sub><sup>&infin;</sup> sin((2k+1)x)/(2k+1)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q19.</span><span class="tag">Series</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of g(t) = { 0, -&pi;&le;t&lt;0; cos t, 0&le;t&lt;&pi; }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>0</sub>=0; a<sub>1</sub>=1/2; a<sub>n&gt;1</sub>=0; b<sub>n</sub> = n(1+(-1)<sup>n</sup>)/(&pi;(n<sup>2</sup>-1))</div>
+        <div class="result">g(t) = &frac12 cos t + &sum; b<sub>n</sub> sin(nt)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q20.</span><span class="tag">Series</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = { 0, -&pi;&lt;x&le;0; &pi;x/4, 0&lt;x&le;&pi; }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>0</sub> = &pi;<sup>2</sup>/16; a<sub>n</sub> = ((-1)<sup>n</sup>-1)/(4n<sup>2</sup>); b<sub>n</sub> = -&pi;(-1)<sup>n</sup>/(4n)</div>
+        <div class="result">f(x) = &pi;<sup>2</sup>/16 + &sum;a<sub>n</sub>cos(nx) + &sum;b<sub>n</sub>sin(nx)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q21.</span><span class="tag">Series</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = { -(1/2)(&pi;+x), -&pi;&le;x&lt;0; (1/2)(&pi;-x), 0&le;x&lt;&pi; } period 2&pi;.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Odd; b<sub>n</sub> = 1/n</div>
+        <div class="result">f(x) = &sum;<sub>n=1</sub><sup>&infin;</sup> sin(nx)/n (sawtooth)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group D &mdash; Proof of Identity by Fourier Series (Q22-28)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q22.</span><span class="tag">Identity</span><span class="tag">Broad</span></div>
+        <div class="problem">Expand f(x) = { -1, -&pi;&le;x&lt;0; 1, 0&le;x&le;&pi; }. Show 1 - 1/3 + 1/5 - &hellip; = &pi;/4.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">b<sub>n</sub> = 4/(n&pi;) for n odd; f(x) = (4/&pi;)&sum;sin((2k+1)x)/(2k+1)</div>
+        <div class="step">At x=&pi;/2: 1 = (4/&pi;)(1 - 1/3 + 1/5 - &hellip;)</div>
+        <div class="result">&pi;/4 = 1 - 1/3 + 1/5 - &hellip; proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q23.</span><span class="tag">Identity</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x)=x on [-&pi;,&pi;]. Deduce &pi;/4 = 1 - 1/3 + 1/5 - &hellip;</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">x = 2&sum;(-1)<sup>n-1</sup>sin(nx)/n; at x=&pi;/2</div>
+        <div class="result">&pi;/4 = 1 - 1/3 + 1/5 - &hellip; proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q24.</span><span class="tag">Identity</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x)=|x| on [-1,1]. Show 1 + 1/3<sup>2</sup> + 1/5<sup>2</sup> + &hellip; = &pi;<sup>2</sup>/8.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">|x| = 1/2 - (4/&pi;<sup>2</sup>)&sum;cos((2k-1)&pi;x)/(2k-1)<sup>2</sup>; at x=0</div>
+        <div class="result">&pi;<sup>2</sup>/8 = 1 + 1/3<sup>2</sup> + 1/5<sup>2</sup> + &hellip; proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q25.</span><span class="tag">Identity</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x)=x<sup>2</sup> on (-&pi;,&pi;). Show &pi;<sup>4</sup>/90 = &sum;1/n<sup>4</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">x<sup>2</sup> = &pi;<sup>2</sup>/3 + &sum;4(-1)<sup>n</sup>cos(nx)/n<sup>2</sup>; Parseval at x<sup>4</sup></div>
+        <div class="result">&sum;1/n<sup>4</sup> = &pi;<sup>4</sup>/90 proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q26.</span><span class="tag">Identity</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = { &pi;+2x, -&pi;&le;x&lt;0; &pi;-2x, 0&le;x&lt;&pi; }. Prove &pi;<sup>2</sup>/8 = &sum;<sub>odd</sub>1/n<sup>2</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Even; a<sub>0</sub>=0; a<sub>n</sub> = 4((-1)<sup>n</sup>-1)/(&pi;n<sup>2</sup>); at x=0</div>
+        <div class="result">&pi;<sup>2</sup>/8 = 1 + 1/3<sup>2</sup> + 1/5<sup>2</sup> + &hellip; proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q27.</span><span class="tag">Identity</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(t) = { sin t, 0&le;t&lt;&pi;; 0, &pi;&le;t&lt;2&pi; }. Show &pi;/4 = 1/2 + 1/(1&middot;3) - 1/(3&middot;5) + &hellip;</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">FS coefficients; evaluate at t=0</div>
+        <div class="result">&pi;/4 = 1/2 + 1/(1&middot;3) - 1/(3&middot;5) + &hellip; proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q28.</span><span class="tag">Identity</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x) = x sin x on [-&pi;,&pi;]. Show &pi;/4 = 1/2 + 1/(1&middot;3) - 1/(3&middot;5) + &hellip;</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Even; coefficients lead to same identity at x=0</div>
+        <div class="result">&pi;/4 = 1/2 + 1/(1&middot;3) - 1/(3&middot;5) + &hellip; proved</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group E &mdash; Half Range Fourier Series (Q29-35)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q29.</span><span class="tag">Half Range</span><span class="tag">Broad</span></div>
+        <div class="problem">Half range sine series of f(x) = e<sup>x</sup> on 0&lt;x&lt;1.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">b<sub>n</sub> = 2&int;<sub>0</sub><sup>1</sup> e<sup>x</sup>sin(n&pi;x) dx</div>
+        <div class="result">e<sup>x</sup> ~ &sum; [2n&pi;(1 - e(-1)<sup>n</sup>)/(1+n<sup>2</sup>&pi;<sup>2</sup>)] sin(n&pi;x)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q30.</span><span class="tag">Half Range</span><span class="tag">Broad</span></div>
+        <div class="problem">f(x) = { 1/4-x, 0&lt;x&le;1/2; x-3/4, 1/2&lt;x&le;1 }. Half range sine series; f(0) for convergence.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Sine series converges to 0 at x=0 (odd extension)</div>
+        <div class="result">Define f(0) = 0</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q31.</span><span class="tag">Half Range</span><span class="tag">Broad</span></div>
+        <div class="problem">Half range cosine series of f(x) = &pi;-x on 0&lt;x&lt;&pi;.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>0</sub>=&pi;; a<sub>n</sub> = 2((-1)<sup>n</sup>-1)/(&pi;n<sup>2</sup>)</div>
+        <div class="result">&pi;-x ~ &pi;/2 - (4/&pi;)&sum;cos((2k+1)x)/(2k+1)<sup>2</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q32.</span><span class="tag">Half Range</span><span class="tag">Broad</span></div>
+        <div class="problem">Fourier cosine series of f(x) = x on [0,&pi;].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>0</sub>=&pi;; a<sub>n</sub> = 2((-1)<sup>n</sup>-1)/(&pi;n<sup>2</sup>)</div>
+        <div class="result">x ~ &pi;/2 + &sum;2((-1)<sup>n</sup>-1)/(&pi;n<sup>2</sup>) cos(nx)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q33.</span><span class="tag">Half Range</span><span class="tag">Broad</span></div>
+        <div class="problem">Half range sine series of f(x) = cos<sup>2</sup>x on [0,&pi;].</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">cos<sup>2</sup>x = (1+cos2x)/2; b<sub>n</sub> = (2/&pi;)&int;<sub>0</sub><sup>&pi;</sup>cos<sup>2</sup>x sin(nx)dx</div>
+        <div class="result">cos<sup>2</sup>x ~ &sum;b<sub>n</sub>sin(nx)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q34.</span><span class="tag">Half Range</span><span class="tag">Broad</span></div>
+        <div class="problem">Spring-mass forcing: sine (odd) and cosine (even) series representations.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Odd: f ~ &sum;b<sub>n</sub>sin(n&pi;x/L), b<sub>n</sub>=(2/L)&int;<sub>0</sub><sup>L</sup>f sin(n&pi;x/L)dx</div>
+        <div class="step">Even: f ~ a<sub>0</sub>/2 + &sum;a<sub>n</sub>cos(n&pi;x/L), a<sub>n</sub>=(2/L)&int;<sub>0</sub><sup>L</sup>f cos(n&pi;x/L)dx</div>
+        <div class="result">Apply to given forcing function</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q35.</span><span class="tag">Half Range</span><span class="tag">Broad</span></div>
+        <div class="problem">f(t) = { t, 0&le;t&le;2; 4-t, 2&le;t&le;4 } on 0<t<4. Half-range cosine and sine.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">L=4; a<sub>0</sub>=4; a<sub>n</sub>, b<sub>n</sub> via integration by parts with sin(n&pi;t/4), cos(n&pi;t/4)</div>
+        <div class="result">f(t) ~ a<sub>0</sub>/2+&sum;a<sub>n</sub>cos(n&pi;t/4) and f(t) ~ &sum;b<sub>n</sub>sin(n&pi;t/4)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group F &mdash; Parseval's Identity (Q36-42)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q36.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">Parseval on f(x)=x, -&pi;<x<&pi; to show &sum;1/n<sup>2</sup> = &pi;<sup>2</sup>/6.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">x = 2&sum;(-1)<sup>n-1</sup>sin(nx)/n; (1/2&pi;)&int;x<sup>2</sup>dx = &sum;b<sub>n</sub><sup>2</sup></div>
+        <div class="result">&sum;1/n<sup>2</sup> = &pi;<sup>2</sup>/6 proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q37.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x)=x<sup>2</sup>, x&in;(-1,1). Find &sum;1/n<sup>4</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">x<sup>2</sup> = 1/3 + &sum;4(-1)<sup>n</sup>cos(n&pi;x)/(n&pi;)<sup>2</sup>; Parseval</div>
+        <div class="result">&sum;1/n<sup>4</sup> = &pi;<sup>4</sup>/90</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q38.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FS of f(x)=x<sup>2</sup>, x&in;(-&pi;,&pi;). Find &sum;1/n<sup>4</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">x<sup>2</sup> = &pi;<sup>2</sup>/3 + &sum;4(-1)<sup>n</sup>cos(nx)/n<sup>2</sup>; Parseval on x<sup>4</sup></div>
+        <div class="result">&sum;1/n<sup>4</sup> = &pi;<sup>4</sup>/90</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q39.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">Verify Parseval for f(x)=sin<sup>2</sup>x on (-&pi;,&pi;).</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">sin<sup>2</sup>x = (1-cos2x)/2; a<sub>0</sub>=1,a<sub>2</sub>=-1/2</div>
+        <div class="result">Both sides equal under consistent normalization; verified</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q40.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">Parseval for f(x)={1,|x|&le;d; 0, d&le;|x|&le;&pi;}. Find &sum;sin<sup>2</sup>(nd)/n<sup>2</sup> and &sum;cos<sup>2</sup>(nd)/n<sup>2</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">FS: f(x) = d/&pi; + &sum;(2sin(nd)/(n&pi;))cos(nx)</div>
+        <div class="result">&sum;sin<sup>2</sup>(nd)/n<sup>2</sup> = (&pi;d - 2d<sup>2</sup>)/4; &sum;cos<sup>2</sup>(nd)/n<sup>2</sup> = &pi;<sup>2</sup>/6 - &sum;sin<sup>2</sup>(nd)/n<sup>2</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q41.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">Half-range sine series of f(x)=x<sup>2</sup>, x&in;(0,L). Parseval identity.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">b<sub>n</sub> = (2/L)&int;<sub>0</sub><sup>L</sup>x<sup>2</sup>sin(n&pi;x/L)dx; Parseval on &int;x<sup>4</sup></div>
+        <div class="result">Identity reduces to &pi;<sup>2</sup>/10-type result</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q42.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">Half range cosine series of f(x) = { &pi;x, 0<x<1; &pi;(2-x), 1&le;x<2 }. Show &sum;<sub>odd</sub>1/n<sup>4</sup> = &pi;<sup>4</sup>/96.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">a<sub>0</sub>=&pi;; a<sub>n</sub> = -8/(n<sup>2</sup>&pi;<sup>2</sup>) for n odd; Parseval</div>
+        <div class="result">&sum;<sub>odd</sub>1/n<sup>4</sup> = &pi;<sup>4</sup>/96 proved</div>
+      </div>
+
+    </div>
+  </div>
+
+  <a class="backpage" href="index.html">Return to Banks</a>
+  <footer>&copy; 2026 MTH2101 Solutions Portal</footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.body.classList.remove('preload');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -90px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.group,.q').forEach(el=>{
+    el.addEventListener('click',function(e){
+      const r=this.getBoundingClientRect();const x=e.clientX-r.left;const y=e.clientY-r.top;
+      const ripple=document.createElement('span');
+      ripple.style.position='absolute';ripple.style.left=x+'px';ripple.style.top=y+'px';
+      ripple.style.width='0';ripple.style.height='0';
+      ripple.style.background='rgba(0,0,0,0.10)';ripple.style.borderRadius='50%';
+      ripple.style.transform='translate(-50%,-50%) scale(0)';
+      ripple.style.transition='width 0.6s var(--ease),height 0.6s var(--ease),opacity 0.6s var(--ease),transform 0.6s var(--ease)';
+      ripple.style.pointerEvents='none';ripple.style.zIndex=10;
+      this.appendChild(ripple);
+      requestAnimationFrame(()=>{
+        const d=Math.max(r.width,r.height)*1.5;
+        ripple.style.width=d+'px';ripple.style.height=d+'px';
+        ripple.style.opacity='0';ripple.style.transform='translate(-50%,-50%) scale(1)';
+      });
+      setTimeout(()=>ripple.remove(),700);
+    });
+  });
+});
+</script>
+</body>
+</html>

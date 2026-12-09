@@ -1,0 +1,19 @@
+CSE2004 MICRO XEROX — PRINT / CUT INSTRUCTIONS
+
+Files:
+  CSE2004_MicroXerox_Final.pdf   (4 pages, A4)
+  CSE2004_MicroXerox_Final.docx  (editable copy)
+
+Print:
+  - A4 paper
+  - 100% scale / Actual size (do NOT use "Fit to page")
+  - Portrait
+
+Cut:
+  - Cut along the TWO inner horizontal dashed lines on each page
+    (the lines between row 1/row 2 and between row 2/row 3).
+  - That gives 12 horizontal strips (3 strips per page).
+  - Do NOT cut the vertical dashed line. It is only a column guide.
+  - Read each strip left box first, then right box.
+  - Every question is self-contained inside one strip; nothing continues
+    onto the next strip.

@@ -1,0 +1,402 @@
+{
+ "id": "HalfGravity",
+ "slug": "gravity-half",
+ "topic": "What if gravity halved every minute?",
+ "title": [
+  "WHAT IF GRAVITY",
+  "HALVED EVERY MINUTE?"
+ ],
+ "accent": "HALVED",
+ "power": {
+  "word": "Halved.",
+  "rule": "every sixty seconds the pull of the ground becomes half of what it was, and everything you let go of floats a little higher",
+  "look": "Pip's eyes glint cyan, a GRAVITY chip beside his head ticks down with each minute, and dust and fur drift slowly upward around him"
+ },
+ "script": [
+  {
+   "beat": "1 cold open, demo 1 (small and selfish)",
+   "text": "You jump. Way too high. Gravity just halved."
+  },
+  {
+   "beat": "1 cold open, demo 2 (useful)",
+   "text": "A minute later, the cat lands on the ceiling."
+  },
+  {
+   "beat": "1 cold open, demo 3 (a little uncanny)",
+   "text": "A minute after, the water floats out of the glass."
+  },
+  {
+   "beat": "2 the premise (title card)",
+   "text": "What if gravity halved every minute?"
+  },
+  {
+   "beat": "3 the fun part",
+   "text": "Ten minutes in, it's a thousandth. Everything floats."
+  },
+  {
+   "beat": "4 the turn: the cost, one real fact",
+   "text": "One catch: the air is only here because gravity holds it down. It leaks into space."
+  },
+  {
+   "beat": "5-7 folded into a question",
+   "text": "So how long can you hold your world down?"
+  }
+ ],
+ "science": [
+  {
+   "claim": "Halve gravity and you jump twice as high.",
+   "working": "Jump height is h = v^2 / (2g) with takeoff speed v. A hop at v = 3 m/s clears h = 9/(2x9.81) = 0.46 m at 1 g, 0.92 m at 0.5 g, 1.84 m at 0.25 g. Each halving doubles every jump and every fall takes twice as long.",
+   "source": "kinematics: h = v^2/(2g); Apollo astronauts at 1/6 g moved in slow bunny hops for the same reason"
+  },
+  {
+   "claim": "Ten minutes in, gravity is a thousandth of mine.",
+   "working": "After n minutes g_n = (1/2)^n g. After 10 minutes g = g/1024 = 0.098 percent, about a thousandth. After 20 minutes it is a millionth; after an hour, 2^-60, effectively nothing. The schematic's counter states the 10-minute value.",
+   "source": "the halving rule of the premise; arithmetic as shown"
+  },
+  {
+   "claim": "The air is only here because gravity holds it down; it leaks into space.",
+   "working": "Ground-level air pressure is the weight of the column of air above you, and the atmosphere's scale height is H = kT/(mg), about 8.5 km for Earth air. Halve g and the column puffs to twice the height, thinning the air at the ground; keep halving and the top of the column is no longer bound and escapes to space. With g effectively zero the atmosphere is gone: nothing holds it.",
+   "source": "hydrostatic balance and the atmospheric scale height H = kT/(mg); atmospheric escape (Jeans escape, hydrodynamic escape)"
+  },
+  {
+   "claim": "You would feel it in your weight immediately.",
+   "working": "Weight is mg. At half g you press half as hard on the floor, blood and inner-ear cues shift within seconds, and walking becomes pushing off the ground: at a thousandth of a g there is no traction to walk with, only push-offs and drifts, as the Apollo astronauts found at one-sixth g.",
+   "source": "Newtonian weight W = mg; lunar locomotion footage, Apollo program"
+  }
+ ],
+ "cast": [
+  "pipHood"
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium",
+   "set": "kitchen",
+   "key": 8,
+   "note": "Pip crouches to jump in the middle of the kitchen, then launches up out of frame; the dust he leaves behind starts to drift up"
+  },
+  {
+   "id": "S2",
+   "size": "insert, low angle",
+   "set": "kitchen",
+   "key": 16,
+   "note": "looking up along the cabinet fronts: Pip's sneakers hang in frame just below the ceiling, toes pointing down, far too high"
+  },
+  {
+   "id": "S3",
+   "size": "close-up",
+   "set": "kitchen",
+   "key": 20,
+   "note": "Pip floating, delighted, hair and hoodie strings drifting up; the GRAVITY: 0.5 G chip pops beside his head"
+  },
+  {
+   "id": "S4",
+   "size": "wide, high angle",
+   "set": "kitchen",
+   "key": 20,
+   "note": "the cat crouched upside-down on the ceiling in the middle of the frame, staring straight down at camera; a mug drifts past"
+  },
+  {
+   "id": "S5",
+   "size": "macro insert",
+   "set": "kitchen",
+   "key": 22,
+   "note": "a tipped glass on the island top: the water climbs out of it in fat wobbling blobs and rises"
+  },
+  {
+   "id": "S6",
+   "size": "title, wide",
+   "set": "rooftop (dusk)",
+   "key": 40,
+   "note": "the premise over the dusk city: Pip floats cross-legged in mid-air above the parapet, perfectly level with nothing"
+  },
+  {
+   "id": "S7",
+   "size": "wide",
+   "set": "rooftop (dusk)",
+   "key": 26,
+   "note": "everything floats: leaves, a bicycle, laundry off a line, the cat, all rising slowly past Pip; ten halvings deep, nothing touches the ground"
+  },
+  {
+   "id": "S8",
+   "size": "schematic",
+   "set": "schematic",
+   "key": 34,
+   "note": "the atmosphere in line drawing: a ground line, a band of air dots, and a g-gauge halving stepwise; each halving, the band puffs higher and thinner"
+  },
+  {
+   "id": "S9",
+   "size": "schematic, extreme close",
+   "set": "schematic",
+   "key": 24,
+   "note": "the top edge of the sky: air dots stream up through it and out, an arrow to the words INTO SPACE"
+  },
+  {
+   "id": "S10",
+   "size": "close-up",
+   "set": "rooftop (night)",
+   "key": 8,
+   "note": "Pip's mitten around a lamppost, holding him down; the fingers open one by one"
+  },
+  {
+   "id": "S11",
+   "size": "wide, low angle",
+   "set": "rooftop (night)",
+   "key": 30,
+   "note": "Pip drifts up into the starfield above the shrinking rooftop, unhurried; the question hangs with him"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "jump"
+  },
+  {
+   "shot": "S2",
+   "at": "Way"
+  },
+  {
+   "shot": "S3",
+   "at": "halved"
+  },
+  {
+   "shot": "S4",
+   "at": "later"
+  },
+  {
+   "shot": "S5",
+   "at": "water"
+  },
+  {
+   "shot": "S6",
+   "at": "What"
+  },
+  {
+   "shot": "S7",
+   "at": "Ten"
+  },
+  {
+   "shot": "S8",
+   "at": "catch"
+  },
+  {
+   "shot": "S9",
+   "at": "leaks"
+  },
+  {
+   "shot": "S10",
+   "at": "long"
+  },
+  {
+   "shot": "S11",
+   "at": "world"
+  }
+ ],
+ "tail": 2.5,
+ "gaps": {
+  "word": 0.16,
+  "comma": 0.3,
+  "sentence": 0.45,
+  "question": 0.6,
+  "pairs": {
+   "halved|A": 0.6,
+   "ceiling|A": 0.6,
+   "glass|What": 0.6,
+   "minute?|Ten": 0.6,
+   "floats|One": 0.6,
+   "space|So": 0.7
+  }
+ },
+ "fx": [
+  {
+   "at": "S3+10",
+   "kind": "flash",
+   "color": "#DDF2FF",
+   "o": 0.3
+  },
+  {
+   "at": "S6",
+   "kind": "flash",
+   "color": "#FFF3DC"
+  },
+  {
+   "at": "S8+22",
+   "kind": "shake",
+   "len": 7,
+   "amp": 5
+  },
+  {
+   "at": "S9+8",
+   "kind": "flash",
+   "color": "#C8E8FF",
+   "o": 0.25
+  },
+  {
+   "at": "S11+14",
+   "kind": "flash",
+   "color": "#FFDDAA",
+   "o": 0.28
+  }
+ ],
+ "sound": {
+  "clips": {
+   "boing": [
+    "a springy cartoon boing, like a bouncing spring launching upward, short and wobbly",
+    1.2
+   ],
+   "whoosh_up": [
+    "a soft airy whoosh rising quickly upward, cartoon, no voices",
+    1.2
+   ],
+   "bloop": [
+    "a soft round water bloop, a droplet blubbing up out of a glass, cartoon, short",
+    0.7
+   ],
+   "thud": [
+    "a soft muffled thump landing on a hollow ceiling above, short, cartoon",
+    0.9
+   ],
+   "blip": [
+    "a small handheld game console bleeping one short electronic note, cartoon, soft, short",
+    0.6
+   ],
+   "pop": [
+    "a cartoon speech bubble pop, short and bright",
+    0.5
+   ],
+   "cat_chirp": [
+    "a cat making a short curious chirp meow",
+    0.6
+   ],
+   "title_boom": [
+    "a cinematic whoosh rising into a deep boom impact",
+    1.6
+   ],
+   "drone_hit": [
+    "a dark ominous low drone hit, deep cinematic horror sting",
+    2.6
+   ],
+   "counter_tick": [
+    "a fast mechanical counter ticking up rapidly, digits rolling over, getting faster",
+    1.6
+   ],
+   "roof_wind": [
+    "a gentle evening breeze on a city rooftop, distant traffic",
+    7.0
+   ],
+   "music": [
+    "playful quirky cartoon background music, pizzicato strings, glockenspiel and soft bass, light and curious, 110 bpm, no vocals",
+    17.0
+   ]
+  },
+  "events": [
+   [
+    "S1+16",
+    "boing",
+    0.45
+   ],
+   [
+    "S2",
+    "whoosh_up",
+    0.35,
+    "peak"
+   ],
+   [
+    "S3+14",
+    "pop",
+    0.32
+   ],
+   [
+    "S4+16",
+    "thud",
+    0.34
+   ],
+   [
+    "S4+24",
+    "cat_chirp",
+    0.28
+   ],
+   [
+    "S6+8",
+    "title_boom",
+    0.22,
+    "peak"
+   ],
+   [
+    "S7",
+    "roof_wind",
+    0.14,
+    "onset",
+    "S10"
+   ],
+   [
+    "S7+4",
+    "counter_tick",
+    0.22
+   ],
+   [
+    "S10+10",
+    "pop",
+    0.14
+   ],
+   [
+    "f:702",
+    "pop",
+    0.3
+   ]
+  ],
+  "repeats": [
+   {
+    "at": "S5+14",
+    "clip": "bloop",
+    "n": 2,
+    "every": 14,
+    "gain": [
+     0.08,
+     0.12
+    ],
+    "pitch": [
+     0.9,
+     1.15
+    ]
+   },
+   {
+    "at": "S8+22",
+    "clip": "blip",
+    "n": 2,
+    "every": 44,
+    "gain": [
+     0.12,
+     0.16
+    ],
+    "pitch": [
+     0.72,
+     0.58
+    ]
+   },
+   {
+    "at": "S10+10",
+    "clip": "pop",
+    "n": 3,
+    "every": 6,
+    "gain": [
+     0.1,
+     0.15
+    ],
+    "pitch": [
+     1.0,
+     1.25
+    ]
+   }
+  ],
+  "music": {
+   "clip": "music",
+   "from": "S6+6",
+   "until": "f:702"
+  },
+  "levels": {
+   "sfx_lu": -4,
+   "music_lu": -12
+  }
+ }
+}

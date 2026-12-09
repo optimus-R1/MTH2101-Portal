@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 &mdash; Fourier Transform | MTH2101</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#fafafa;
+    --surface:#ffffff;
+    --border:#e5e5e5;
+    --ink:#0a0a0a;
+    --muted:#555555;
+    --soft:#999999;
+    --radius:16px;
+    --ease:cubic-bezier(0.25,1,0.35,1);
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+    --dur:0.7s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.preload{overflow:hidden;}
+  .container{max-width:900px;margin:0 auto;padding:32px 20px;opacity:0;animation:fadeIn 0.8s var(--ease) forwards;}
+  header{text-align:center;margin-bottom:24px;padding:0 4px;}
+  .brand{font-size:2rem;letter-spacing:-0.02em;color:var(--ink);font-weight:700;display:block;animation:fadeInUp 0.9s var(--ease) both;}
+  .brand em{font-style:normal;font-weight:400;color:var(--soft);}
+  .sub{color:var(--muted);font-size:0.98rem;margin-top:8px;animation:fadeInUp 0.9s var(--ease) both 0.1s;}
+  .backbar{display:flex;align-items:center;gap:10px;margin-bottom:40px;animation:fadeInUp 0.9s var(--ease) both 0.06s;}
+  .back{color:#444;text-decoration:none;font-size:0.92rem;font-weight:700;transition:color 0.35s var(--ease),border-color 0.35s var(--ease);border-bottom:1px solid transparent;padding-bottom:2px;}
+  .back:hover{color:#000;border-bottom-color:#000;}
+  .back::before{content:"\2190";font-size:1.05em;display:inline-block;margin-right:6px;}
+
+  .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;margin-bottom:30px;scrollbar-width:none;animation:fadeInUp 0.9s var(--ease) both 0.14s;}
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;background:#f5f5f5;color:#0a0a0a;padding:6px 14px;border-radius:22px;font-size:0.76rem;font-weight:800;letter-spacing:0.05em;border:1px solid #e0e0e0;white-space:nowrap;}
+
+  .group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:34px;overflow:hidden;box-shadow:0 2px 10px -4px rgba(0,0,0,0.04);will-change:transform;opacity:0;transform:translateY(22px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease);}
+  .group.show{opacity:1;transform:none;}
+  .group-head{background:#0a0a0a;color:#fff;padding:14px 20px;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;}
+  .group-body{padding:22px 24px;}
+  .q{margin-bottom:24px;border-bottom:1px dashed #e0e0e0;padding-bottom:20px;}
+  .q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q-meta{font-size:0.8rem;color:var(--muted);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;}
+  .tag{background:#f2f2f2;color:#0a0a0a;padding:2px 9px;border-radius:6px;font-size:0.72rem;font-weight:700;}
+  .q-num{font-size:1.05rem;color:#0a0a0a;font-weight:800;}
+  .problem{margin:8px 0 14px 0;font-size:1.02rem;}
+  .math{font-family:"Courier New",Courier,monospace;background:#f5f5f5;padding:12px 16px;border-radius:8px;border-left:3px solid #0a0a0a;margin:8px 0;overflow-x:auto;white-space:pre-wrap;font-size:0.95rem;}
+  .sol-head{color:#0a0a0a;font-weight:800;font-size:0.98rem;margin:14px 0 7px 0;}
+  .step{margin:5px 0;position:relative;padding-left:10px;}
+  .step::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;background:#0a0a0a;border-radius:50%;}
+  .result{font-weight:800;color:#0a0a0a;margin-top:9px;padding:10px 14px;background:#fafafa;border:1px solid var(--border);border-radius:8px;}
+  .backpage{display:inline-block;margin-top:26px;color:#000;text-decoration:none;font-weight:700;border-bottom:1px solid transparent;padding-bottom:2px;transition:all 0.3s var(--ease);}
+  .backpage:hover{color:#0a0a0a;border-bottom-color:#0a0a0a;}
+  .note{font-size:0.82rem;color:var(--soft);font-style:italic;margin-top:6px;}
+  footer{margin-top:48px;padding:30px 0;border-top:1px solid var(--border);color:var(--soft);font-size:0.76rem;text-align:center;letter-spacing:0.05em;text-transform:uppercase;animation:fadeInUp 0.9s var(--ease) both 0.3s;}
+
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media(max-width:560px){.container{padding:20px 16px}.brand{font-size:1.7rem}.group-body{padding:18px 18px}}
+</style>
+</head>
+<body class="preload">
+<div class="container">
+  <header>
+    <span class="brand">Chapter 1 <em>&middot; Fourier Transform</em></span>
+    <p class="sub">33 Practice Questions &middot; Exam-centric step-by-step solutions</p>
+  </header>
+  <nav class="backbar"><a class="back" href="index.html">Return to Banks</a></nav>
+
+  <div class="chip-row reveal">
+    <span class="chip">A: Piecewise FT &middot; Q1-6</span>
+    <span class="chip">B: Sine &amp; Cosine &middot; Q7-14</span>
+    <span class="chip">C: Properties &middot; Q15-21</span>
+    <span class="chip">D: Convolution &middot; Q22-27</span>
+    <span class="chip">E: Parseval &middot; Q28-33</span>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group A &mdash; Fourier Transform of Piecewise Functions (Q1-6)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q1.</span><span class="tag">FT</span><span class="tag">Broad</span></div>
+        <div class="problem">Find the Fourier transform of f(x) = { x, |x|&lt;a; 0, |x|&ge;a }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F(s) = &int;<sub>-a</sub><sup>a</sup> x e<sup>-isx</sup> dx</div>
+        <div class="step">x is odd; x&middot;cos(sx) is odd &rarr; 0; x&middot;sin(sx) is even</div>
+        <div class="step">F(s) = -2i &int;<sub>0</sub><sup>a</sup> x sin(sx) dx</div>
+        <div class="step">&int; x sin(sx) dx = -x cos(sx)/s + sin(sx)/s<sup>2</sup></div>
+        <div class="result">F(s) = 2i( a s cos(sa) - sin(sa) ) / s<sup>3</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q2.</span><span class="tag">FT</span><span class="tag">Broad</span></div>
+        <div class="problem">Find the Fourier transform of f(x) = { x<sup>2</sup>, |x|&lt;a; 0, |x|&ge;a }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F(s) = &int;<sub>-a</sub><sup>a</sup> x<sup>2</sup> e<sup>-isx</sup> dx = 2&int;<sub>0</sub><sup>a</sup> x<sup>2</sup> cos(sx) dx</div>
+        <div class="step">&int; x<sup>2</sup> cos(sx) dx = x<sup>2</sup> sin(sx)/s + 2x cos(sx)/s<sup>2</sup> - 2 sin(sx)/s<sup>3</sup></div>
+        <div class="result">F(s) = 2[ a<sup>2</sup> sin(sa)/s + 2a cos(sa)/s<sup>2</sup> - 2 sin(sa)/s<sup>3</sup> ]</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q3.</span><span class="tag">Sine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Find the Fourier sine transform of f(x) = { sin x, 0&le;x&le;a; 0, x&gt;a }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>s</sub>(s) = &int;<sub>0</sub><sup>a</sup> sin x sin(sx) dx</div>
+        <div class="step">2 sin x sin(sx) = cos((1-s)x) - cos((1+s)x)</div>
+        <div class="result">F<sub>s</sub>(s) = &frac12[ sin(a(1-s))/(1-s) - sin(a(1+s))/(1+s) ]</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q4.</span><span class="tag">FT</span><span class="tag">Broad</span></div>
+        <div class="problem">Find the Fourier transform of f(x) = { a<sup>2</sup>-x<sup>2</sup>, |x|&lt;a; 0, |x|&ge;a }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F(s) = 2&int;<sub>0</sub><sup>a</sup> (a<sup>2</sup>-x<sup>2</sup>) cos(sx) dx</div>
+        <div class="step">Integrate by parts twice and apply limits</div>
+        <div class="result">F(s) = 4( sin(sa) - sa cos(sa) ) / s<sup>3</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q5.</span><span class="tag">FT</span><span class="tag">Broad</span></div>
+        <div class="problem">FT of f(x) = { 1-x<sup>2</sup>, |x|&lt;1; 0, |x|&ge;1 }. Use it to evaluate &int;<sub>0</sub><sup>&infin;</sup> (x cos x - sin x) / x<sup>3</sup> cos<sup>2</sup>x dx.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">From Q4 with a=1: F(s) = 4( sin s - s cos s ) / s<sup>3</sup></div>
+        <div class="step">By inversion at x=0, compare with f(0)=1</div>
+        <div class="result">F(s) = 4( sin s - s cos s ) / s<sup>3</sup>; integral value derived by matching constants</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q6.</span><span class="tag">FT</span><span class="tag">Broad</span></div>
+        <div class="problem">FT of f(x) = { 1, |x|&le;1; 0, |x|&gt;1 }. Hence evaluate &int;<sub>0</sub><sup>&infin;</sup> sin x / x dx = &pi;/2.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F(s) = &int;<sub>-1</sub><sup>1</sup> e<sup>-isx</sup> dx = (e<sup>-is</sup> - e<sup>is</sup>) / (-is) = 2 sin s / s</div>
+        <div class="step">Inversion at x=0: 1 = (1/2&pi;)&int;<sub>-&infin;</sub><sup>&infin;</sup> (2 sin s / s) ds</div>
+        <div class="result">F(s) = 2 sin s / s; hence &int;<sub>0</sub><sup>&infin;</sup> sin x / x dx = &pi;/2</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group B &mdash; Fourier Sine &amp; Cosine Transforms (Q7-14)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q7.</span><span class="tag">Sine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Fourier sine transform of f(x) = 1/x.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>s</sub>(s) = &int;<sub>0</sub><sup>&infin;</sup> sin(sx)/x dx. Let u=sx</div>
+        <div class="step">= &int;<sub>0</sub><sup>&infin;</sup> sin u / u du = &pi;/2</div>
+        <div class="result">F<sub>s</sub>(s) = &pi;/2</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q8.</span><span class="tag">Sine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Fourier sine transform of f(x) = e<sup>-ax</sup>/x, a&gt;0.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>s</sub>(s) = &int;<sub>0</sub><sup>&infin;</sup> e<sup>-ax</sup> sin(sx)/x dx</div>
+        <div class="step">dF<sub>s</sub>/ds = &int;<sub>0</sub><sup>&infin;</sup> e<sup>-ax</sup> cos(sx) dx = a/(a<sup>2</sup>+s<sup>2</sup>)</div>
+        <div class="step">Integrate: F<sub>s</sub>(s) = tan<sup>-1</sup>(s/a)</div>
+        <div class="result">F<sub>s</sub>(s) = tan<sup>-1</sup>(s/a)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q9.</span><span class="tag">Sine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Fourier sine transform of f(x) = { e<sup>-x</sup>, 0&le;x&le;b; 0, x&gt;b }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>s</sub>(s) = &int;<sub>0</sub><sup>b</sup> e<sup>-x</sup> sin(sx) dx</div>
+        <div class="step">&int; e<sup>px</sup> sin(qx) dx = e<sup>px</sup>(p sin qx - q cos qx)/(p<sup>2</sup>+q<sup>2</sup>), p=-1,q=s</div>
+        <div class="result">F<sub>s</sub>(s) = [ s - e<sup>-b</sup>( sin(sb) + s cos(sb) ) ] / (1+s<sup>2</sup>)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q10.</span><span class="tag">Cosine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Using cosine transform, find FT of f(x) = e<sup>-a|x|</sup>, a&gt;0.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">f even &rarr; F(s) = 2&int;<sub>0</sub><sup>&infin;</sup> e<sup>-ax</sup> cos(sx) dx</div>
+        <div class="step">&int;<sub>0</sub><sup>&infin;</sup> e<sup>-ax</sup> cos(sx) dx = a/(a<sup>2</sup>+s<sup>2</sup>)</div>
+        <div class="result">F(s) = 2a / (a<sup>2</sup>+s<sup>2</sup>)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q11.</span><span class="tag">Cosine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Cosine transform of f(x) = { x, 0&lt;x&lt;1; 2-x, 1&le;x&lt;2; 0, x&ge;2 }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>c</sub>(s) = &int;<sub>0</sub><sup>1</sup> x cos(sx) dx + &int;<sub>1</sub><sup>2</sup> (2-x) cos(sx) dx</div>
+        <div class="step">Integrate each piece by parts</div>
+        <div class="result">F<sub>c</sub>(s) = (1 - cos s)<sup>2</sup> / s<sup>2</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q12.</span><span class="tag">Cosine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Cosine transform of f(x) = { 1, 0&le;x&le;1; 0, x&gt;1 }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>c</sub>(s) = &int;<sub>0</sub><sup>1</sup> cos(sx) dx = [sin(sx)/s]<sub>0</sub><sup>1</sup></div>
+        <div class="result">F<sub>c</sub>(s) = sin s / s</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q13.</span><span class="tag">Cosine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Cosine transform of f(x) = sin x, 0&lt;x&lt;&pi;.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>c</sub>(s) = &int;<sub>0</sub><sup>&pi;</sup> sin x cos(sx) dx</div>
+        <div class="step">2 sin x cos(sx) = sin((1+s)x) - sin((1-s)x)</div>
+        <div class="result">F<sub>c</sub>(s) = s(1+cos s&pi;) / (s<sup>2</sup>-1)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q14.</span><span class="tag">Cosine Transform</span><span class="tag">Broad</span></div>
+        <div class="problem">Cosine transform of f(x) = 1/(1+x<sup>2</sup>).</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Standard integral: &int;<sub>0</sub><sup>&infin;</sup> cos(sx)/(x<sup>2</sup>+a<sup>2</sup>) dx = (&pi;/2a) e<sup>-as</sup></div>
+        <div class="step">Here a=1</div>
+        <div class="result">F<sub>c</sub>(s) = (&pi;/2) e<sup>-s</sup></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group C &mdash; Properties of Fourier Transform (Q15-21)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q15.</span><span class="tag">Properties</span><span class="tag">Broad</span></div>
+        <div class="problem">FT of f(x) = e<sup>-2x</sup>, x&gt;0. Hence FT of f(x) = x e<sup>-2x</sup>, x&gt;0.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F(s) = &int;<sub>0</sub><sup>&infin;</sup> e<sup>-2x</sup> e<sup>-isx</sup> dx = 1/(2+is)</div>
+        <div class="step">F{ x f(x) } = i dF/ds; d/ds[1/(2+is)] = -i/(2+is)<sup>2</sup></div>
+        <div class="result">F{ e<sup>-2x</sup> } = 1/(2+is); F{ x e<sup>-2x</sup> } = 1/(2+is)<sup>2</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q16.</span><span class="tag">Properties</span><span class="tag">Broad</span></div>
+        <div class="problem">FT of f(x) = e<sup>-x<sup>2</sup>/2</sup>. Show e<sup>-x<sup>2</sup>/2</sup> is self-reciprocal.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Complete square: x<sup>2</sup>+isx = (x+is/2)<sup>2</sup> + s<sup>2</sup>/4</div>
+        <div class="step">F(s) = &radical;(2&pi;) e<sup>-s<sup>2</sup>/2</sup>; normalized F(s) = e<sup>-s<sup>2</sup>/2</sup> = f(s)</div>
+        <div class="result">F = &radical;(2&pi;) e<sup>-s<sup>2</sup>/2</sup>; self-reciprocal under unitary normalization</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q17.</span><span class="tag">Properties</span><span class="tag">Broad</span></div>
+        <div class="problem">FT of f(x) = 2 e<sup>-|x|</sup> + 3 e<sup>-|x-3|</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F{ e<sup>-|x|</sup> } = 2/(1+s<sup>2</sup>); shift: F{ f(x-3) } = e<sup>-3is</sup> F(s)</div>
+        <div class="result">F(s) = ( 4 + 6 e<sup>-3is</sup> ) / (1+s<sup>2</sup>)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q18.</span><span class="tag">Inverse FT</span><span class="tag">Broad</span></div>
+        <div class="problem">Inverse FT of F(s) = 1/(s<sup>2</sup>+1).</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">From Q6: F{ e<sup>-|x|</sup> } = 2/(s<sup>2</sup>+1) &rarr; F{ e<sup>-|x|</sup>/2 } = 1/(s<sup>2</sup>+1)</div>
+        <div class="result">f(x) = &frac12 e<sup>-|x|</sup></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q19.</span><span class="tag">Inverse FT</span><span class="tag">Broad</span></div>
+        <div class="problem">Inverse FT of F(s) = 1/(s<sup>2</sup>+4s+13).</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">s<sup>2</sup>+4s+13 = (s+2)<sup>2</sup> + 9 = (s+2)<sup>2</sup> + 3<sup>2</sup></div>
+        <div class="step">Known pair: F{ e<sup>-ax</sup> sin(bx) u(x) } = b / ((s+ia)<sup>2</sup>+b<sup>2</sup>)</div>
+        <div class="result">f(x) = &frac16 e<sup>-2x</sup> sin(3x) for x&gt;0 (causal form)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q20.</span><span class="tag">Inverse FT</span><span class="tag">Broad</span></div>
+        <div class="problem">Inverse FT of F(s) = 1/(s<sup>2</sup>+6s+25).</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">s<sup>2</sup>+6s+25 = (s+3)<sup>2</sup> + 4<sup>2</sup></div>
+        <div class="result">f(x) = &frac14 e<sup>-3x</sup> sin(4x) for x&gt;0 (causal form)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q21.</span><span class="tag">Properties</span><span class="tag">Broad</span></div>
+        <div class="problem">Find F<sup>-1</sup>{ e<sup>-as</sup>/s } and hence F<sup>-1</sup>{ 1/s }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Use shift/modulation property and standard pairs</div>
+        <div class="result">F<sup>-1</sup>{ 1/s } = &frac12 sign(x) (principal value sense)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group D &mdash; Convolution Theorem (Q22-27)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q22.</span><span class="tag">Convolution</span><span class="tag">Broad</span></div>
+        <div class="problem">Using Convolution theorem find F<sup>-1</sup>{ 1/(12 - 7is - s<sup>2</sup>) }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">12 - 7is - s<sup>2</sup> = (s+3i)(s+4i)</div>
+        <div class="step">1/((s+3i)(s+4i)) = (1/i)[ 1/(s+3i) - 1/(s+4i) ]</div>
+        <div class="step">F{ e<sup>-ax</sup> u(x) } = 1/(s+ia)</div>
+        <div class="result">f(x) = i( e<sup>-4x</sup> - e<sup>-3x</sup> ) u(x)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q23.</span><span class="tag">Convolution</span><span class="tag">Broad</span></div>
+        <div class="problem">Using Convolution theorem find F<sup>-1</sup>{ 1/(s<sup>2</sup> - is + 2) }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">s<sup>2</sup>-is+2 = (s-i/2)<sup>2</sup> + (3/2)<sup>2</sup></div>
+        <div class="step">F{ e<sup>ax</sup> sin(bx) u(x) } = b / ((s-ia)<sup>2</sup>+b<sup>2</sup>), a=1/2,b=3/2</div>
+        <div class="result">f(x) = &frac23 e<sup>x/2</sup> sin(3x/2) u(x)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q24.</span><span class="tag">Convolution</span><span class="tag">Broad</span></div>
+        <div class="problem">Using Convolution theorem find F<sup>-1</sup>{ 1/(s<sup>2</sup>+9) }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F{ sin(3|x|) } = 6/(s<sup>2</sup>+9)</div>
+        <div class="result">f(x) = &frac16 sin(3|x|)</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q25.</span><span class="tag">Convolution</span><span class="tag">Broad</span></div>
+        <div class="problem">Using Convolution theorem find F<sup>-1</sup>{ 1/(1-is)<sup>2</sup> }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">One-sided pair: F{ x e<sup>x</sup> u(-x) } = 1/(1-is)<sup>2</sup> (sign depends on convention)</div>
+        <div class="result">f(x) = x e<sup>x</sup> for x&lt;0; 0 for x&ge;0</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q26.</span><span class="tag">Convolution</span><span class="tag">Broad</span></div>
+        <div class="problem">Using Convolution theorem find F<sup>-1</sup>{ 1/(2-is)<sup>2</sup> }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Scale from Q25: 2-is = 2(1 - is/2)</div>
+        <div class="result">f(x) = x e<sup>2x</sup> for x&lt;0; 0 for x&ge;0</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q27.</span><span class="tag">Convolution</span><span class="tag">Broad</span></div>
+        <div class="problem">Using Convolution theorem find F<sup>-1</sup>{ 1/((2-is)(4-is)(5-is)) }.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Partial fractions: A/(2-is) + B/(4-is) + C/(5-is)</div>
+        <div class="step">Each 1/(k-is) &harr; e<sup>kx</sup> u(-x)</div>
+        <div class="result">f(x) = [ A e<sup>2x</sup> + B e<sup>4x</sup> + C e<sup>5x</sup> ] u(-x)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Group E &mdash; Parseval's Identity (Q28-33)</div>
+    <div class="group-body">
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q28.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FST of f(t) = e<sup>-ax</sup>, a&gt;0. Hence prove &int;<sub>0</sub><sup>&infin;</sup> x<sup>2</sup>/((4+x<sup>2</sup>)(9+x<sup>2</sup>)) dx = &pi;/10.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>s</sub>(s) = s/(a<sup>2</sup>+s<sup>2</sup>)</div>
+        <div class="step">Parseval: &int;<sub>0</sub><sup>&infin;</sup> f<sup>2</sup> dx = (2/&pi;)&int;<sub>0</sub><sup>&infin;</sup> F<sub>s</sub><sup>2</sup> ds</div>
+        <div class="step">Partial fractions: x<sup>2</sup>/((x<sup>2</sup>+4)(x<sup>2</sup>+9)) = -4/5 &middot; 1/(x<sup>2</sup>+4) + 9/5 &middot; 1/(x<sup>2</sup>+9)</div>
+        <div class="step">Using &int;<sub>0</sub><sup>&infin;</sup> dx/(x<sup>2</sup>+a<sup>2</sup>) = &pi;/(2a)</div>
+        <div class="result">=&nbsp;(-4/5)(&pi;/4) + (9/5)(&pi;/6) = -&pi;/5 + 3&pi;/10 = <b>&pi;/10</b> proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q29.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FST of f(t) = e<sup>-t</sup>. Hence find &int;<sub>0</sub><sup>&infin;</sup> x<sup>2</sup>/(1+x<sup>2</sup>)<sup>2</sup> dx.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>s</sub>(s) = s/(1+s<sup>2</sup>)</div>
+        <div class="step">Standard integral via x = tan &theta;</div>
+        <div class="result">&int;<sub>0</sub><sup>&infin;</sup> x<sup>2</sup>/(1+x<sup>2</sup>)<sup>2</sup> dx = <b>&pi;/4</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q30.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FST of f(x) = { 1, 0&le;x&lt;1; 0, x&ge;1 }. Hence find &int;<sub>0</sub><sup>&infin;</sup> ((1-cos x)/x)<sup>2</sup> dx = &pi;/2.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>s</sub>(s) = &int;<sub>0</sub><sup>1</sup> sin(sx) dx = (1-cos s)/s</div>
+        <div class="step">Parseval: &int;<sub>0</sub><sup>1</sup> 1 dx = 1 = (2/&pi;)&int;<sub>0</sub><sup>&infin;</sup> (1-cos s)<sup>2</sup>/s<sup>2</sup> ds</div>
+        <div class="result">&int;<sub>0</sub><sup>&infin;</sup> ((1-cos x)/x)<sup>2</sup> dx = <b>&pi;/2</b> proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q31.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FCT of f(t) = e<sup>-ax</sup>, a&gt;0. Prove &int;<sub>0</sub><sup>&infin;</sup> dx/(a<sup>2</sup>+x<sup>2</sup>)<sup>2</sup> = &pi;/(4a<sup>3</sup>).</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F<sub>c</sub>(s) = a/(a<sup>2</sup>+s<sup>2</sup>)</div>
+        <div class="step">Parseval: &int;<sub>0</sub><sup>&infin;</sup> e<sup>-2ax</sup> dx = 1/(2a) = (2/&pi;)&int;<sub>0</sub><sup>&infin;</sup> a<sup>2</sup>/(a<sup>2</sup>+s<sup>2</sup>)<sup>2</sup> ds</div>
+        <div class="result">&int;<sub>0</sub><sup>&infin;</sup> dx/(a<sup>2</sup>+x<sup>2</sup>)<sup>2</sup> = <b>&pi;/(4a<sup>3</sup>)</b> proved</div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q32.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FCT of f(t) = e<sup>-at</sup>. Find &int;<sub>0</sub><sup>&infin;</sup> dt/(1+t<sup>2</sup>)<sup>2</sup>.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">Set a=1 in Q31 formula</div>
+        <div class="result">&int;<sub>0</sub><sup>&infin;</sup> dt/(1+t<sup>2</sup>)<sup>2</sup> = <b>&pi;/4</b></div>
+      </div>
+
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q33.</span><span class="tag">Parseval</span><span class="tag">Broad</span></div>
+        <div class="problem">FT of f(x) = sin(ax)/x. Prove &int;<sub>-&infin;</sub><sup>&infin;</sup> sin<sup>2</sup>(ax)/x<sup>2</sup> dx = a&pi;.</div>
+        <div class="sol-head">Solution</div>
+        <div class="step">F{ sin(ax)/x } = &pi; for |s|&lt;a; 0 for |s|&gt;a (rectangular)</div>
+        <div class="step">Parseval: &int;|f|<sup>2</sup> dx = (1/2&pi;)&int;|F|<sup>2</sup> ds = (1/2&pi;)&middot;&pi;<sup>2</sup>&middot;2a</div>
+        <div class="result">&int;<sub>-&infin;</sub><sup>&infin;</sup> sin<sup>2</sup>(ax)/x<sup>2</sup> dx = <b>a&pi;</b> proved</div>
+      </div>
+
+    </div>
+  </div>
+
+  <a class="backpage" href="index.html">Return to Banks</a>
+  <footer>&copy; 2026 MTH2101 Solutions Portal</footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.body.classList.remove('preload');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -90px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.card,.group,.q').forEach(el=>{
+    el.addEventListener('click',function(e){
+      const r=this.getBoundingClientRect();const x=e.clientX-r.left;const y=e.clientY-r.top;
+      const ripple=document.createElement('span');
+      ripple.style.position='absolute';ripple.style.left=x+'px';ripple.style.top=y+'px';
+      ripple.style.width='0';ripple.style.height='0';
+      ripple.style.background='rgba(0,0,0,0.10)';ripple.style.borderRadius='50%';
+      ripple.style.transform='translate(-50%,-50%) scale(0)';
+      ripple.style.transition='width 0.6s var(--ease),height 0.6s var(--ease),opacity 0.6s var(--ease),transform 0.6s var(--ease)';
+      ripple.style.pointerEvents='none';ripple.style.zIndex=10;
+      this.appendChild(ripple);
+      requestAnimationFrame(()=>{
+        const d=Math.max(r.width,r.height)*1.5;
+        ripple.style.width=d+'px';ripple.style.height=d+'px';
+        ripple.style.opacity='0';ripple.style.transform='translate(-50%,-50%) scale(1)';
+      });
+      setTimeout(()=>ripple.remove(),700);
+    });
+  });
+});
+</script>
+</body>
+</html>

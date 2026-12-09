@@ -1,0 +1,1112 @@
+{
+  "id": "Spider3D",
+  "slug": "spider3d",
+  "topic": "What if you become spiderman for 1 day? (2.5D depth cut: a fictional day of web powers - the fun first, then the webs-everywhere cleanup - staged as a diorama.)",
+  "title": [
+    "SPIDER POWERS",
+    "FOR ONE DAY"
+  ],
+  "accent": "TINGLE",
+  "power": {
+    "word": "Web kid.",
+    "rule": "for one day only: hands that stick, a tingle when trouble is close, and webs that run out exactly at midnight",
+    "look": "the tingle: trouble lights a soft cyan pulse in the eyes; the day ends when the webs dissolve into dust"
+  },
+  "note": "Fictional what-if built on the general idea of a friendly web-slinging hero, told with a wholly original cartoon: 'the web kid', a crimson-and-amber one-piece with big rounded cartoon eye lenses and a round badge with our own smiling thread-spider. No web-pattern print, no famous emblem, no trade dress, nothing that resembles any existing hero, and the name Spider-Man never appears on screen or in the voice. Every beat is invented and never presented as a real event; FICTIONAL tags ride the cards and the end card states the film is fictional. The spider is a friendly original mascot; the cat, dog, classmates and crowd stay safe and cheerful.",
+  "script": [
+    {
+      "beat": "1 hook: the premise",
+      "text": "What if you woke up with spider powers \u00e2\u20ac\u201d for one day?"
+    },
+    {
+      "beat": "1 hook: sticky hands",
+      "text": "Hands stick to everything. First test: up the wall, across the ceiling."
+    },
+    {
+      "beat": "1 hook: the first swing",
+      "text": "You dive out the window\u00e2\u20ac\u201dswinging over the whole street."
+    },
+    {
+      "beat": "2 premise: the rules",
+      "text": "Breakfast rules: sticky hands, a tingle for trouble, webs gone by midnight."
+    },
+    {
+      "beat": "3 fun: school ceiling",
+      "text": "School? You skip the line and crawl the ceiling. Teacher never looks up."
+    },
+    {
+      "beat": "3 fun: the catch",
+      "text": "Someone trips. Tingle. You catch the kid, the bag, the phone. One hand."
+    },
+    {
+      "beat": "3 fun: the dunk",
+      "text": "PE: you jump like the floor is lava. Rim. Net. The gym explodes."
+    },
+    {
+      "beat": "3 fun: the cat",
+      "text": "A cat up a tree? One web elevator, one happy cat, one fan club."
+    },
+    {
+      "beat": "4 turn: home",
+      "text": "Then you get home\u00e2\u20ac\u201dand the house tells you everything."
+    },
+    {
+      "beat": "4 problems: webs everywhere",
+      "text": "Webs on the ceiling. Webs on the stairs. Webs sealing the fridge shut."
+    },
+    {
+      "beat": "4 problems: the dog",
+      "text": "The dog's wrapped like a burrito. He's not even mad."
+    },
+    {
+      "beat": "4 problems: sticky hand",
+      "text": "Your hand? It sticks to the door. Then the phone. Then your own hair."
+    },
+    {
+      "beat": "4 problems: mom",
+      "text": "Mom finds a web ball bigger than her head. The cleanup list gets its own zip code."
+    },
+    {
+      "beat": "5 midnight: it ends",
+      "text": "Midnight: the tingle stops, the webs dissolve, the ceiling lets you go."
+    },
+    {
+      "beat": "6 ask: worth it",
+      "text": "One day of powers, one week of cleanup. Worth it? Tell me in the comments."
+    }
+  ],
+  "science": [
+    {
+      "claim": "Spider silk is famously strong for its weight - by several measures tougher than steel of the same thickness.",
+      "working": "The cartoon exaggerates hard: our kid spins comedic web lines from his hands and a web house survives one night. Real orb spiders spin silk a fraction of the thickness. Fictional tags ride the film.",
+      "source": "General science background, widely published."
+    },
+    {
+      "claim": "Real wall-climbers (geckos, some spiders) grip with millions of tiny contact points, not glue.",
+      "working": "The ceiling walk is fiction played for laughs; the kid's sticky hands are a cartoon exaggeration of that idea, with a thud and a boing instead of physics.",
+      "source": "General science background, widely published."
+    },
+    {
+      "claim": "Everything in the day is invented.",
+      "working": "The tests, the school, the catch, the dunk, the cat and the web-wrapped house are fictional beats; FICTIONAL tags ride the rules card, the replay card, the cleanup list, the choice card and the end card.",
+      "source": "The premise."
+    },
+    {
+      "claim": "The avatar is an original cartoon, not a likeness of any existing hero.",
+      "working": "'The web kid': a crimson one-piece with amber side panels, big rounded cartoon eye lenses, and a round badge with an original smiling thread-spider. No web-pattern print, no famous emblem, no name of any existing character on screen or in the voice; drawn on the studio's one rig, never photoreal.",
+      "source": "The brief; the design notes."
+    }
+  ],
+  "gaps": {
+    "word": 0.14,
+    "comma": 0.26,
+    "sentence": 0.5,
+    "question": 0.7,
+    "pairs": {
+      "day|Hands": 0.55,
+      "ceiling|You": 0.45,
+      "street|Breakfast": 0.55,
+      "midnight|School": 0.5,
+      "up|Someone": 0.45,
+      "hand|PE": 0.45,
+      "explodes|A": 0.45,
+      "club|Then": 0.7,
+      "everything|Webs": 0.5,
+      "shut|The": 0.4,
+      "mad|Your": 0.45,
+      "hair|Mom": 0.5,
+      "code|Midnight": 0.6,
+      "go|One": 0.55,
+      "cleanup|Worth": 0.5
+    }
+  },
+  "tail": 5.5,
+  "shots": [
+    {
+      "id": "S1",
+      "size": "close, the dark bedroom",
+      "set": "night bedroom (diorama)",
+      "key": 12,
+      "note": "he sleeps; a friendly cartoon spider lowers on its thread; the title stamps in over the moon-lit room"
+    },
+    {
+      "id": "S1b",
+      "size": "macro, the hand",
+      "set": "night bedroom (diorama)",
+      "key": 22,
+      "note": "the hand presses the wall and sticks with a squish; the tug fails"
+    },
+    {
+      "id": "S2",
+      "size": "wide, wall to ceiling",
+      "set": "night bedroom (diorama)",
+      "key": 40,
+      "note": "he climbs the wall and walks the whole ceiling upside down, lamp glow below, shadow planes"
+    },
+    {
+      "id": "S2b",
+      "size": "medium, the window",
+      "set": "night bedroom (diorama)",
+      "key": 8,
+      "note": "curtains fly, the window bursts open, he dives out into the dawn"
+    },
+    {
+      "id": "S3",
+      "size": "wide, the swing",
+      "set": "dawn street (depth)",
+      "key": 16,
+      "note": "the money shot: the web line arcs over the street at sunrise, cars tiny below"
+    },
+    {
+      "id": "S3b",
+      "size": "insert, street from above",
+      "set": "dawn street (depth)",
+      "key": 24,
+      "note": "looking down mid-swing: roofs, a bus stop, his shadow crossing the road"
+    },
+    {
+      "id": "S4",
+      "size": "close, breakfast",
+      "set": "kitchen table (diorama)",
+      "key": 26,
+      "note": "the juice glass sticks to his palm and lifts with the hand; worried face"
+    },
+    {
+      "id": "S4b",
+      "size": "insert, the rules",
+      "set": "the rules card",
+      "key": 95,
+      "note": "dark card, three glowing chips light up in turn: STICKY / TINGLE / MIDNIGHT; the spider mascot swings by"
+    },
+    {
+      "id": "S5",
+      "size": "wide, the school landing",
+      "set": "school gate (depth)",
+      "key": 30,
+      "note": "he swings in low over the departing yellow bus and lands in a crouch at the gate; kids gasp"
+    },
+    {
+      "id": "S6",
+      "size": "wide, classroom ceiling",
+      "set": "classroom (diorama)",
+      "key": 28,
+      "note": "he crawls upside-down along the ceiling past a queue of classmates below"
+    },
+    {
+      "id": "S6b",
+      "size": "macro, upside-down face",
+      "set": "classroom (diorama)",
+      "key": 28,
+      "note": "he peeks down at the lens, inverted, delighted; a chalk dust mote drifts"
+    },
+    {
+      "id": "S7",
+      "size": "wide, the trip",
+      "set": "school hallway (depth)",
+      "key": 36,
+      "note": "a kid trips mid-air: bag up, phone flying; the web line fires from off-screen"
+    },
+    {
+      "id": "S7b",
+      "size": "replay close, one hand",
+      "set": "school hallway (depth)",
+      "key": 34,
+      "note": "DRAMATIC REPLAY: everything lands in one hand - kid, bag, phone - with replay bars and a FICTIONAL tag"
+    },
+    {
+      "id": "S8",
+      "size": "wide, the jump",
+      "set": "gym (depth)",
+      "key": 56,
+      "note": "a huge jump over the whole court, the rim bends, the net snaps back"
+    },
+    {
+      "id": "S8b",
+      "size": "medium, the roar",
+      "set": "gym (depth)",
+      "key": 26,
+      "note": "the bleachers burst up cheering, emoji and confetti planes at three depths"
+    },
+    {
+      "id": "S9",
+      "size": "wide, the cat tree",
+      "set": "park tree (depth)",
+      "key": 40,
+      "note": "a cat high on a branch, yowling; a web elevator platform rises to it"
+    },
+    {
+      "id": "S9b",
+      "size": "medium, the fan club",
+      "set": "park tree (depth)",
+      "key": 24,
+      "note": "the cat steps off happy; kids with phones cheer; heart bubbles at depth"
+    },
+    {
+      "id": "S10",
+      "size": "wide, dusk home",
+      "set": "dusk street (depth)",
+      "key": 34,
+      "note": "he swings in for the landing, stops, and his smile drops as the house looms"
+    },
+    {
+      "id": "S10b",
+      "size": "WIDE, the wrapped house",
+      "set": "dusk street (depth)",
+      "key": 44,
+      "note": "the reveal: the whole house cocooned in webs like a gift, with a big red bow"
+    },
+    {
+      "id": "S11",
+      "size": "medium, webbed interior",
+      "set": "webbed living room (diorama)",
+      "key": 32,
+      "note": "the ceiling fan turns under a web sheet; the stairs are draped in strands"
+    },
+    {
+      "id": "S11b",
+      "size": "macro, the fridge",
+      "set": "webbed living room (diorama)",
+      "key": 26,
+      "note": "the fridge door is sealed with a web X; a sticky note: DO NOT OPEN"
+    },
+    {
+      "id": "S12",
+      "size": "close, the burrito",
+      "set": "webbed living room (diorama)",
+      "key": 30,
+      "note": "the dog wrapped in web like a burrito, happy face, tail tip wagging"
+    },
+    {
+      "id": "S13",
+      "size": "macro, the door",
+      "set": "webbed hallway (diorama)",
+      "key": 28,
+      "note": "his hand stuck to the door handle; he tugs, the door creaks, he tugs again"
+    },
+    {
+      "id": "S13b",
+      "size": "macro, the phone",
+      "set": "webbed hallway (diorama)",
+      "key": 24,
+      "note": "the phone stuck to his palm; he shakes it, it wobbles like jelly"
+    },
+    {
+      "id": "S13c",
+      "size": "macro, the hair",
+      "set": "webbed hallway (diorama)",
+      "key": 22,
+      "note": "one strand of hair stuck to the sticky hand; he peels it, oops"
+    },
+    {
+      "id": "S14",
+      "size": "medium, mom",
+      "set": "webbed hallway (diorama)",
+      "key": 34,
+      "note": "mom in the doorway holding a web ball bigger than her head; one eyebrow up"
+    },
+    {
+      "id": "S14b",
+      "size": "insert, the list",
+      "set": "the cleanup list",
+      "key": 40,
+      "note": "the cleanup list scrolls and multiplies; the web kid shrinks next to it"
+    },
+    {
+      "id": "S15",
+      "size": "wide, midnight",
+      "set": "dusk street (depth, night)",
+      "key": 40,
+      "note": "the clock hits 12:00; every web on the house dissolves into dust; he slides down the wall"
+    },
+    {
+      "id": "S15b",
+      "size": "close, normal hands",
+      "set": "dusk street (depth, night)",
+      "key": 28,
+      "note": "he looks at his plain hands; the tingle is gone; the streetlight hums"
+    },
+    {
+      "id": "S16",
+      "size": "medium, the shrug",
+      "set": "dusk street (depth, night)",
+      "key": 26,
+      "note": "in front of the half-clean house he shrugs: worth it?"
+    },
+    {
+      "id": "S16b",
+      "size": "insert, the choice",
+      "set": "the choice",
+      "key": 44,
+      "note": "two glowing options at two depths: ONE DAY OF POWERS / ONE WEEK OF CLEANUP"
+    },
+    {
+      "id": "S17",
+      "size": "wide, end card",
+      "set": "dusk street (depth, night)",
+      "key": 50,
+      "note": "the end card rises: WORTH IT? / TELL ME IN THE COMMENTS / fictional note; the spider naps on a thread"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "What"
+    },
+    {
+      "shot": "S1b",
+      "at": "hands"
+    },
+    {
+      "shot": "S2",
+      "at": "test"
+    },
+    {
+      "shot": "S2b",
+      "at": "window"
+    },
+    {
+      "shot": "S3",
+      "at": "swinging"
+    },
+    {
+      "shot": "S3b",
+      "at": "street"
+    },
+    {
+      "shot": "S4",
+      "at": "Breakfast"
+    },
+    {
+      "shot": "S4b",
+      "at": "sticky"
+    },
+    {
+      "shot": "S5",
+      "at": "School"
+    },
+    {
+      "shot": "S6",
+      "at": "crawl"
+    },
+    {
+      "shot": "S6b",
+      "at": "Teacher"
+    },
+    {
+      "shot": "S7",
+      "at": "trips"
+    },
+    {
+      "shot": "S7b",
+      "at": "catch",
+      "look": "replay"
+    },
+    {
+      "shot": "S8",
+      "at": "jump"
+    },
+    {
+      "shot": "S8b",
+      "at": "explodes"
+    },
+    {
+      "shot": "S9",
+      "at": "elevator"
+    },
+    {
+      "shot": "S9b",
+      "at": "fan"
+    },
+    {
+      "shot": "S10",
+      "at": "Then"
+    },
+    {
+      "shot": "S10b",
+      "at": "house"
+    },
+    {
+      "shot": "S11",
+      "at": "stairs"
+    },
+    {
+      "shot": "S11b",
+      "at": "fridge"
+    },
+    {
+      "shot": "S12",
+      "at": "burrito"
+    },
+    {
+      "shot": "S13",
+      "at": "door"
+    },
+    {
+      "shot": "S13b",
+      "at": "phone"
+    },
+    {
+      "shot": "S13c",
+      "at": "hair"
+    },
+    {
+      "shot": "S14",
+      "at": "ball"
+    },
+    {
+      "shot": "S14b",
+      "at": "cleanup"
+    },
+    {
+      "shot": "S15",
+      "at": "midnight"
+    },
+    {
+      "shot": "S15b",
+      "at": "dissolve"
+    },
+    {
+      "shot": "S16",
+      "at": "One"
+    },
+    {
+      "shot": "S16b",
+      "at": "+30"
+    },
+    {
+      "shot": "S17",
+      "at": "Tell"
+    }
+  ],
+  "fx": [
+    {
+      "at": "What+6",
+      "kind": "flash",
+      "color": "#FFE9C4",
+      "o": 0.5
+    },
+    {
+      "at": "ceiling+2",
+      "kind": "shake",
+      "len": 8,
+      "amp": 6
+    },
+    {
+      "at": "window+2",
+      "kind": "shake",
+      "len": 8,
+      "amp": 7
+    },
+    {
+      "at": "window+4",
+      "kind": "flash",
+      "color": "#FFE9C4",
+      "o": 0.4
+    },
+    {
+      "at": "swinging+4",
+      "kind": "flash",
+      "color": "#BFF3FF",
+      "o": 0.5
+    },
+    {
+      "at": "swinging+4",
+      "kind": "shake",
+      "len": 10,
+      "amp": 9
+    },
+    {
+      "at": "S5+2",
+      "kind": "shake",
+      "len": 6,
+      "amp": 5
+    },
+    {
+      "at": "S5+4",
+      "kind": "flash",
+      "color": "#FFE9C4",
+      "o": 0.35
+    },
+    {
+      "at": "teacher+2",
+      "kind": "flash",
+      "color": "#FFFFFF",
+      "o": 0.3
+    },
+    {
+      "at": "trips+2",
+      "kind": "shake",
+      "len": 6,
+      "amp": 5
+    },
+    {
+      "at": "catch+2",
+      "kind": "shake",
+      "len": 8,
+      "amp": 7
+    },
+    {
+      "at": "catch+2",
+      "kind": "flash",
+      "color": "#FFE27A",
+      "o": 0.45
+    },
+    {
+      "at": "jump+4",
+      "kind": "shake",
+      "len": 10,
+      "amp": 9
+    },
+    {
+      "at": "jump+4",
+      "kind": "flash",
+      "color": "#FFE27A",
+      "o": 0.45
+    },
+    {
+      "at": "Rim+2",
+      "kind": "shake",
+      "len": 8,
+      "amp": 7
+    },
+    {
+      "at": "explodes+4",
+      "kind": "flash",
+      "color": "#FFD9A8",
+      "o": 0.5
+    },
+    {
+      "at": "elevator+2",
+      "kind": "flash",
+      "color": "#BFF3FF",
+      "o": 0.4
+    },
+    {
+      "at": "cat#2+2",
+      "kind": "flash",
+      "color": "#FFD9E8",
+      "o": 0.35
+    },
+    {
+      "at": "home+2",
+      "kind": "flash",
+      "color": "#9BF2FF",
+      "o": 0.3
+    },
+    {
+      "at": "house+2",
+      "kind": "shake",
+      "len": 8,
+      "amp": 6
+    },
+    {
+      "at": "house+4",
+      "kind": "flash",
+      "color": "#FFFFFF",
+      "o": 0.35
+    },
+    {
+      "at": "burrito+2",
+      "kind": "flash",
+      "color": "#FFE27A",
+      "o": 0.3
+    },
+    {
+      "at": "door+4",
+      "kind": "shake",
+      "len": 6,
+      "amp": 5
+    },
+    {
+      "at": "hair+2",
+      "kind": "shake",
+      "len": 5,
+      "amp": 4
+    },
+    {
+      "at": "ball+4",
+      "kind": "flash",
+      "color": "#FFE27A",
+      "o": 0.35
+    },
+    {
+      "at": "midnight#2+2",
+      "kind": "shake",
+      "len": 8,
+      "amp": 6
+    },
+    {
+      "at": "midnight#2+2",
+      "kind": "flash",
+      "color": "#9BF2FF",
+      "o": 0.35
+    },
+    {
+      "at": "dissolve+2",
+      "kind": "flash",
+      "color": "#FFFFFF",
+      "o": 0.3
+    },
+    {
+      "at": "Worth+2",
+      "kind": "flash",
+      "color": "#FFE9C4",
+      "o": 0.4
+    }
+  ],
+  "sound": {
+    "clips": {
+      "alarm": [
+        "a loud cartoon alarm clock, frantic double-bell ringing fast, short",
+        2.2
+      ],
+      "step": [
+        "a single sneaker footstep on a wooden stair, close",
+        0.5
+      ],
+      "title_boom": [
+        "a cinematic whoosh rising into a deep boom impact",
+        1.6
+      ],
+      "bloop": [
+        "a soft round water bloop, a droplet blubbing up out of a glass, cartoon, short",
+        0.7
+      ],
+      "whoosh_up": [
+        "a soft airy whoosh rising quickly upward, cartoon, no voices",
+        1.2
+      ],
+      "pop": [
+        "a cartoon speech bubble pop, short and bright",
+        0.5
+      ],
+      "gulp": [
+        "a nervous cartoon gulp, short",
+        0.5
+      ],
+      "blip": [
+        "a small handheld game console bleeping one short electronic note, cartoon, soft, short",
+        0.6
+      ],
+      "sparkle": [
+        "a short bright magical sparkle twinkle, cartoon",
+        0.8
+      ],
+      "power_down": [
+        "an electronic device powering down, a fading descending tone, short",
+        1.2
+      ],
+      "class_murmur": [
+        "a quiet classroom murmur, kids whispering, chairs shuffling",
+        2.0
+      ],
+      "land": [
+        "a heavy body landing flat on a wooden floor, cartoon thud",
+        0.6
+      ],
+      "gasp": [
+        "two young people gasping in surprise at the same moment, cartoon, short",
+        0.8
+      ],
+      "tumble": [
+        "a cartoon character tumbling down wooden stairs, a quick series of bumps and thuds",
+        1.3
+      ],
+      "catch": [
+        "a hand catching a ceramic mug mid-air, soft slap and thud",
+        0.5
+      ],
+      "boing": [
+        "a springy cartoon boing, like a bouncing spring launching upward, short and wobbly",
+        1.2
+      ],
+      "kick": [
+        "a clean cartoon football kick, a ball struck firmly with a springy thump, short",
+        0.8
+      ],
+      "stadium_cheer": [
+        "a big stadium crowd roaring a celebration cheer with claps, waves of cheering, no voices calling words, no music",
+        4.0
+      ],
+      "cat_yowl": [
+        "an angry cat yowl and hiss, short and startled",
+        0.9
+      ],
+      "cat_chirp": [
+        "a cat making a short curious chirp meow",
+        0.6
+      ],
+      "ding": [
+        "a correct answer ding, bright bell chime",
+        0.8
+      ],
+      "chat_ping": [
+        "a soft bright chat message notification ping, one pleasant short tone, no voices",
+        0.6
+      ],
+      "room_tone": [
+        "quiet indoor room tone in the evening, faint distant city hum, no voices",
+        12.5
+      ],
+      "dread_drone": [
+        "a very low quiet unsettling sub bass drone swelling slowly, dread, no melody",
+        2.5
+      ],
+      "news_sting": [
+        "a dramatic news headline sting, two sharp orchestral hits with a low dark undertone, brief, no voices",
+        1.6
+      ],
+      "laugh": [
+        "a small classroom of kids bursting out laughing",
+        1.6
+      ],
+      "door_creak": [
+        "an old wooden bedroom door creaking slowly open in a silent house, one long low creak",
+        1.3
+      ],
+      "counter_tick": [
+        "a fast mechanical counter ticking up rapidly, digits rolling over, getting faster",
+        1.6
+      ],
+      "paper_land": [
+        "a thick stack of paper sheets dropped flat on a wooden desk, a soft slap and rustle",
+        0.7
+      ],
+      "heartbeat": [
+        "one single deep slow human heartbeat thump, close and low",
+        0.7
+      ],
+      "buzzer": [
+        "a game show wrong answer buzzer, short",
+        0.8
+      ],
+      "thud": [
+        "a soft muffled thump landing on a hollow ceiling above, short, cartoon",
+        0.9
+      ],
+      "end_sting": [
+        "a light playful ending chime, two soft marimba notes with a tiny sparkle, cartoon, short",
+        1.2
+      ],
+      "sleep_breath": [
+        "a child breathing slowly and softly in deep sleep, one quiet breath in and out, close, no voice",
+        1.4
+      ]
+    },
+    "events": [
+      [
+        "What-2",
+        "alarm",
+        0.12,
+        "onset",
+        "hands-4"
+      ],
+      [
+        "S1+14",
+        "title_boom",
+        0.22,
+        "peak"
+      ],
+      [
+        "hands+2",
+        "bloop",
+        0.08
+      ],
+      [
+        "ceiling+2",
+        "whoosh_up",
+        0.14,
+        "peak"
+      ],
+      [
+        "window+2",
+        "pop",
+        0.15
+      ],
+      [
+        "window+4",
+        "whoosh_up",
+        0.1,
+        "peak"
+      ],
+      [
+        "swinging+2",
+        "whoosh_up",
+        0.2,
+        "peak"
+      ],
+      [
+        "hands#2+4",
+        "gulp",
+        0.08
+      ],
+      [
+        "rules+2",
+        "blip",
+        0.06
+      ],
+      [
+        "tingle+2",
+        "sparkle",
+        0.07
+      ],
+      [
+        "midnight+2",
+        "power_down",
+        0.09
+      ],
+      [
+        "crawl+2",
+        "class_murmur",
+        0.1,
+        "onset",
+        "trips-4"
+      ],
+      [
+        "S5+2",
+        "land",
+        0.14
+      ],
+      [
+        "S5+4",
+        "gasp",
+        0.16,
+        "peak"
+      ],
+      [
+        "trips+2",
+        "tumble",
+        0.16
+      ],
+      [
+        "catch+2",
+        "catch",
+        0.24
+      ],
+      [
+        "S7b+2",
+        "pop",
+        0.06
+      ],
+      [
+        "jump+2",
+        "boing",
+        0.2,
+        "peak"
+      ],
+      [
+        "Rim+2",
+        "kick",
+        0.16
+      ],
+      [
+        "explodes+2",
+        "stadium_cheer",
+        0.24,
+        "onset",
+        "tree-4"
+      ],
+      [
+        "tree-2",
+        "cat_yowl",
+        0.14,
+        "peak"
+      ],
+      [
+        "elevator+2",
+        "bloop",
+        0.1
+      ],
+      [
+        "cat#2+2",
+        "cat_chirp",
+        0.14
+      ],
+      [
+        "fan+2",
+        "ding",
+        0.06
+      ],
+      [
+        "home-4",
+        "room_tone",
+        0.07,
+        "onset",
+        "Worth-2"
+      ],
+      [
+        "home+2",
+        "dread_drone",
+        0.2,
+        "onset",
+        "house-2"
+      ],
+      [
+        "house+2",
+        "news_sting",
+        0.18,
+        "peak"
+      ],
+      [
+        "stairs+2",
+        "bloop",
+        0.07
+      ],
+      [
+        "fridge+2",
+        "bloop",
+        0.07
+      ],
+      [
+        "burrito+2",
+        "pop",
+        0.08
+      ],
+      [
+        "mad-2",
+        "laugh",
+        0.12
+      ],
+      [
+        "door+2",
+        "door_creak",
+        0.14
+      ],
+      [
+        "phone#2+2",
+        "bloop",
+        0.06
+      ],
+      [
+        "hair+2",
+        "gulp",
+        0.1
+      ],
+      [
+        "ball+2",
+        "pop",
+        0.1
+      ],
+      [
+        "cleanup+2",
+        "counter_tick",
+        0.16
+      ],
+      [
+        "zip+2",
+        "paper_land",
+        0.12
+      ],
+      [
+        "midnight#2-6",
+        "heartbeat",
+        0.15,
+        "peak"
+      ],
+      [
+        "midnight#2+2",
+        "buzzer",
+        0.14,
+        "peak"
+      ],
+      [
+        "stops+2",
+        "power_down",
+        0.18
+      ],
+      [
+        "dissolve+2",
+        "sparkle",
+        0.08
+      ],
+      [
+        "go+2",
+        "boing",
+        0.12
+      ],
+      [
+        "go+8",
+        "thud",
+        0.12
+      ],
+      [
+        "Worth+2",
+        "heartbeat",
+        0.12,
+        "peak"
+      ],
+      [
+        "Tell+2",
+        "end_sting",
+        0.1
+      ],
+      [
+        "Tell+14",
+        "sleep_breath",
+        0.15
+      ]
+    ],
+    "repeats": [
+      {
+        "at": "ceiling+12",
+        "clip": "step",
+        "n": 5,
+        "every": 10,
+        "gain": [
+          0.05,
+          0.09
+        ],
+        "pitch": [
+          0.9,
+          1.15
+        ]
+      },
+      {
+        "at": "rules+2",
+        "clip": "blip",
+        "n": 3,
+        "every": 12,
+        "gain": [
+          0.05,
+          0.07
+        ],
+        "pitch": [
+          0.9,
+          1.2
+        ]
+      },
+      {
+        "at": "fan+6",
+        "clip": "chat_ping",
+        "n": 4,
+        "every": 9,
+        "gain": [
+          0.06,
+          0.1
+        ],
+        "pitch": [
+          1.0,
+          1.35
+        ]
+      },
+      {
+        "at": "house+8",
+        "clip": "pop",
+        "n": 3,
+        "every": 10,
+        "gain": [
+          0.05,
+          0.08
+        ],
+        "pitch": [
+          0.9,
+          1.2
+        ]
+      }
+    ],
+    "levels": {
+      "sfx_lu": -6.0,
+      "music_lu": -12
+    }
+  }
+}

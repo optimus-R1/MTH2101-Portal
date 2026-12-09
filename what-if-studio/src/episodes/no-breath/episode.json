@@ -1,0 +1,483 @@
+{
+ "id": "NoBreath",
+ "slug": "no-breath",
+ "topic": "What if you never needed to breathe?",
+ "title": [
+  "WHAT IF YOU NEVER",
+  "NEEDED TO BREATHE?"
+ ],
+ "accent": "BREATHE",
+ "power": {
+  "word": "No air.",
+  "rule": "you never need to breathe: not in water, not in smoke, not even in the vacuum, you never gasp, and the urge to breathe is gone with it",
+  "look": "Pip's eyes glint cyan, a NO AIR chip beside his head, and the water or the stars stand still around him"
+ },
+ "script": [
+  {
+   "beat": "1 cold open, demo 1 (small and selfish)",
+   "text": "Bottom of the pool, one hour down. No air."
+  },
+  {
+   "beat": "1 cold open, demo 2 (useful)",
+   "text": "The kitchen's on fire. Smoke. You stroll through. No air."
+  },
+  {
+   "beat": "1 cold open, demo 3 (a little uncanny)",
+   "text": "Space. No suit. No air. Okay, that's unsettling."
+  },
+  {
+   "beat": "2 the premise (title card)",
+   "text": "What if you never needed to breathe?"
+  },
+  {
+   "beat": "3 the fun part: the urge, deleted",
+   "text": "Freedivers train years for one breath. Ten minutes. You never come up — and you never feel the urge."
+  },
+  {
+   "beat": "3 the fun part: the science of not caring",
+   "text": "That urge was never about oxygen. It's carbon dioxide — your body's alarm. Yours doesn't ring."
+  },
+  {
+   "beat": "4 the turn: the cost, one real fact",
+   "text": "One catch: your body still makes about a kilo of carbon dioxide every day. That's real."
+  },
+  {
+   "beat": "5 theory one: sweat it out",
+   "text": "Maybe you sweat it out through your skin. Your skin swaps maybe one percent of what your lungs do. Frogs breathe that way. You're not a frog."
+  },
+  {
+   "beat": "5 theory two: the blood handles it",
+   "text": "Maybe the blood handles it. It buffers, for a while — then a kilo a day turns it to soda. Acid."
+  },
+  {
+   "beat": "5 the quiet costs",
+   "text": "And speech is spent air. No breath — no words. No smell."
+  },
+  {
+   "beat": "6-7 folded into a question",
+   "text": "A mature tree eats about a kilo of carbon dioxide a day. You'd owe the forest seventeen trees. So where does yours go?"
+  }
+ ],
+ "science": [
+  {
+   "claim": "Your body still makes about a kilo of carbon dioxide every day.",
+   "working": "Breathing is how the CO2 your cells make gets out. A resting adult exhales roughly 250 ml of CO2 per minute: 250 ml x 1,440 min = 360 L/day; at about 1.96 g/L that is ~0.7 kg. Across a normal active day the average climbs toward ~350 ml/min, about 500 L, ~1 kg. The schematic states it as 1,000 G.",
+   "source": "Respiratory physiology: resting VCO2 ~200-300 ml/min (West, Respiratory Physiology: The Essentials); the ~1 kg CO2/day per person is the standard exhalation estimate used in carbon-footprint accounting"
+  },
+  {
+   "claim": "The urge to breathe was never about oxygen; it is the CO2.",
+   "working": "The trigger to breathe is central chemoreceptors in the medulla sensing blood CO2 (as pH), not low O2. That is why freedivers hyperventilate to hold longer (they lower CO2, not raise O2) and why the dangerous blackouts happen on the ascent without warning. No CO2 clearance, no alarm — the urge is deleted with the breathing.",
+   "source": "Respiratory physiology: central chemoreception of CO2/pH (West, Respiratory Physiology: The Essentials); freediving shallow-water blackout literature"
+  },
+  {
+   "claim": "Your skin could swap maybe one percent of what your lungs do.",
+   "working": "Human transepidermal gas exchange through the thick stratum corneum is negligible, on the order of 1% of resting metabolic needs. Frogs and other amphibians breathe through thin, capillary-rich skin (cutaneous respiration), which is why they must keep it moist.",
+   "source": "Comparative physiology of cutaneous respiration in amphibians; transepidermal gas exchange in humans"
+  },
+  {
+   "claim": "The blood buffers at first, then a kilo a day turns it to soda.",
+   "working": "CO2 dissolves in plasma as carbonic acid: CO2 + H2O <=> H2CO3 <=> HCO3- + H+. Blood bicarbonate buffers roughly 23 mol of CO2 a day only if the lungs blow the CO2 off; without exhalation, CO2 pressure climbs and pH falls — respiratory acidosis. 'Soda' is literal: it is the same carbonic-acid chemistry as fizzy water.",
+   "source": "Acid-base physiology: bicarbonate buffer system, respiratory acidosis (West)"
+  },
+  {
+   "claim": "Speech is spent air, and smell rides on the in-breath.",
+   "working": "All spoken sound is a modified exhalation (an egressive airstream); no airflow, no voicing. Odorants reach the olfactory epithelium on inhaled air; with no tidal flow, smells stop updating.",
+   "source": "Phonetics: pulmonic egressive airstream mechanism; olfaction: orthonasal airflow"
+  },
+  {
+   "claim": "A mature tree eats about a kilo of carbon dioxide a day — you'd owe the forest seventeen trees.",
+   "working": "A typical mature tree absorbs roughly 21-25 kg of CO2 per year, about 60 g/day. Your 1,000 g/day divided by ~60 g is about 17 trees, which is what your personal output alone would feed.",
+   "source": "Urban forestry CO2 uptake estimates (EPA: a typical tree absorbs ~48 lb CO2/yr); arithmetic as shown"
+  }
+ ],
+ "cast": [
+  "pipHood"
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium wide",
+   "set": "pool (underwater, custom scene)",
+   "key": 20,
+   "note": "the pool floor: Pip sits cross-legged on the tiles, perfectly still, eyes glinting cyan; sun shafts slant down from the bright surface above; a dive ring and a drain beside him; no bubbles from him"
+  },
+  {
+   "id": "S2",
+   "size": "macro insert",
+   "set": "pool (underwater, custom scene)",
+   "key": 16,
+   "note": "a fish drifts huge and unhurried past his motionless mitten, soft focus behind; one hour, and nothing moves"
+  },
+  {
+   "id": "S3",
+   "size": "close-up",
+   "set": "pool (underwater, custom scene)",
+   "key": 24,
+   "note": "Pip's face in the blue: the eyes glint cyan, the NO AIR chip pops in; specks drift; he does not blink"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "set": "kitchen (fire)",
+   "key": 18,
+   "note": "the kitchen lit red-orange from a pan fire on the hob, smoke climbing the cabinets; Pip small in it, strolling in from the left"
+  },
+  {
+   "id": "S5",
+   "size": "medium",
+   "set": "kitchen (fire)",
+   "key": 26,
+   "note": "Pip strolls past camera through the smoke, the cat carried low against his chest, tail flicking; his hoodie rim-lit by the fire"
+  },
+  {
+   "id": "S6",
+   "size": "macro insert",
+   "set": "kitchen (by the window)",
+   "key": 20,
+   "note": "the cat set down on the counter, huge in frame: alert, then it blinks and settles; the fire's orange glow soft behind"
+  },
+  {
+   "id": "S7",
+   "size": "wide",
+   "set": "space (custom scene)",
+   "key": 24,
+   "note": "low orbit: the Earth's blue arc fills the lower left, the sun glaring from the right; Pip floats small between them, no suit, arms loose"
+  },
+  {
+   "id": "S8",
+   "size": "extreme close-up",
+   "set": "space (custom scene)",
+   "key": 22,
+   "note": "his face in the starlight, Earth-shine blue on one side, sun-warm on the other; the eyes glint; the calm is the unsettling part"
+  },
+  {
+   "id": "S9",
+   "size": "title, wide",
+   "set": "rooftop (dusk)",
+   "key": 44,
+   "note": "the premise over the dusk city: Pip on the parapet where the air is thinnest and it makes no difference"
+  },
+  {
+   "id": "S10",
+   "size": "wide, underwater",
+   "set": "pool (the deep line, custom scene)",
+   "key": 40,
+   "note": "the freediver's rope dropping into the dark, depth tags every few metres; Pip glides down past it headfirst, unhurried; the surface light fades above"
+  },
+  {
+   "id": "S11",
+   "size": "close-up",
+   "set": "pool (underwater, custom scene)",
+   "key": 30,
+   "note": "Pip serene in the blue, drifting back-first; the NO AIR chip reads URGE: 0; the calmest face in the episode"
+  },
+  {
+   "id": "S12",
+   "size": "schematic",
+   "set": "schematic",
+   "key": 42,
+   "note": "the alarm that never rings: a small chest with a CO2 gauge that stays flat on zero, an alarm bell crossed out; O2 stays, the alarm is gone"
+  },
+  {
+   "id": "S13",
+   "size": "schematic",
+   "set": "schematic",
+   "key": 48,
+   "note": "the lungs in line drawing; CO2 dots stream from them and pile up with nowhere to go; the counter rolls to 1,000 G"
+  },
+  {
+   "id": "S14",
+   "size": "macro insert",
+   "set": "skin (custom scene)",
+   "key": 34,
+   "note": "theory one, the skin: a patch of Pip's mitten huge in frame, gold CO2 dots rising to it and bouncing off — one dot in a hundred slips through a pore"
+  },
+  {
+   "id": "S15",
+   "size": "insert, low angle",
+   "set": "frog (custom scene)",
+   "key": 26,
+   "note": "the counter-argument, alive: a little frog on a branch, throat pulsing, breathing through its skin; Pip looks at it flat; you're not a frog"
+  },
+  {
+   "id": "S16",
+   "size": "schematic",
+   "set": "schematic",
+   "key": 40,
+   "note": "theory two, the blood: a vessel with the CO2 dots swirling in, the pH gauge sliding from the green into the red; buffers first, then soda"
+  },
+  {
+   "id": "S17",
+   "size": "close-up",
+   "set": "rooftop (dusk)",
+   "key": 24,
+   "note": "the quiet costs: Pip, mouth open on a word that never comes, a waveform drawn on and struck through; dust near his lips does not move"
+  },
+  {
+   "id": "S18",
+   "size": "wide",
+   "set": "park at dusk (custom scene)",
+   "key": 34,
+   "note": "the bill: a big tree by a streetlamp in a dark park; the CO2 dots stream from Pip across the grass into the canopy, which drinks them"
+  },
+  {
+   "id": "S19",
+   "size": "wide, low angle",
+   "set": "rooftop (dusk, red)",
+   "key": 44,
+   "note": "the sun sinks into the roofs, the sky burns red; Pip stands small against it; nothing leaves him, ever"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "Bottom"
+  },
+  {
+   "shot": "S2",
+   "at": "hour"
+  },
+  {
+   "shot": "S3",
+   "at": "No"
+  },
+  {
+   "shot": "S4",
+   "at": "kitchen's"
+  },
+  {
+   "shot": "S5",
+   "at": "Smoke"
+  },
+  {
+   "shot": "S6",
+   "at": "through"
+  },
+  {
+   "shot": "S7",
+   "at": "Space"
+  },
+  {
+   "shot": "S8",
+   "at": "Okay"
+  },
+  {
+   "shot": "S9",
+   "at": "What"
+  },
+  {
+   "shot": "S10",
+   "at": "Freedivers"
+  },
+  {
+   "shot": "S11",
+   "at": "never"
+  },
+  {
+   "shot": "S12",
+   "at": "urge"
+  },
+  {
+   "shot": "S13",
+   "at": "One"
+  },
+  {
+   "shot": "S14",
+   "at": "sweat"
+  },
+  {
+   "shot": "S15",
+   "at": "Frogs"
+  },
+  {
+   "shot": "S16",
+   "at": "handles"
+  },
+  {
+   "shot": "S17",
+   "at": "speech"
+  },
+  {
+   "shot": "S18",
+   "at": "mature"
+  },
+  {
+   "shot": "S19",
+   "at": "where"
+  }
+ ],
+ "tail": 4.0,
+ "gaps": {
+  "word": 0.16,
+  "comma": 0.3,
+  "sentence": 0.45,
+  "question": 0.6,
+  "pairs": {
+   "air|The": 0.7,
+   "air|Space": 0.7,
+   "unsettling|What": 0.6,
+   "breathe|Freedivers": 0.6,
+   "minutes|You": 0.5,
+   "ring|One": 0.6,
+   "day|That's": 0.55,
+   "real|Maybe": 0.6,
+   "frog|Maybe": 0.5,
+   "Acid|And": 0.55,
+   "smell|A": 0.55,
+   "trees|So": 0.65
+  }
+ },
+ "fx": [
+  {
+   "at": "S3+10",
+   "kind": "flash",
+   "color": "#DDF2FF",
+   "o": 0.35
+  },
+  {
+   "at": "S4+6",
+   "kind": "flash",
+   "color": "#FFD9A8",
+   "o": 0.3
+  },
+  {
+   "at": "S9",
+   "kind": "flash",
+   "color": "#FFF3DC"
+  },
+  {
+   "at": "S12+200",
+   "kind": "flash",
+   "color": "#FFB0B0",
+   "o": 0.25
+  },
+  {
+   "at": "S13+40",
+   "kind": "shake",
+   "len": 8,
+   "amp": 6
+  },
+  {
+   "at": "S16+138",
+   "kind": "shake",
+   "len": 8,
+   "amp": 5
+  },
+  {
+   "at": "S18+20",
+   "kind": "flash",
+   "color": "#D8FFD0",
+   "o": 0.22
+  },
+  {
+   "at": "S19",
+   "kind": "flash",
+   "color": "#FFDDAA",
+   "o": 0.3
+  }
+ ],
+ "sound": {
+  "clips": {
+   "deep_water": [
+    "deep underwater ambience, slow soft bubbles and a low muffled current, no voices",
+    4.0
+   ],
+   "fire_crackle": [
+    "a stovetop grease fire burning in a kitchen, dry crackle and a low greedy roar, no voices",
+    4.0
+   ],
+   "blip": [
+    "a small handheld game console bleeping one short electronic note, cartoon, soft, short",
+    0.6
+   ],
+   "cat_chirp": [
+    "a cat making a short curious chirp meow",
+    0.6
+   ],
+   "title_boom": [
+    "a cinematic whoosh rising into a deep boom impact",
+    1.6
+   ],
+   "drone_hit": [
+    "a dark ominous low drone hit, deep cinematic horror sting",
+    2.6
+   ],
+   "counter_tick": [
+    "a fast mechanical counter ticking up rapidly, digits rolling over, getting faster",
+    1.6
+   ],
+   "pop": [
+    "a cartoon speech bubble pop, short and bright",
+    0.5
+   ],
+   "buzzer": [
+    "a flat game show wrong answer buzzer, short",
+    0.8
+   ],
+   "switch_off": [
+    "a light switch clicking off, short",
+    0.5
+   ],
+   "power_down": [
+    "an electronic device powering down, a fading descending tone, short",
+    1.2
+   ],
+   "sparkle": [
+    "a short bright magical sparkle twinkle, cartoon",
+    0.8
+   ],
+   "roof_wind": [
+    "a gentle evening breeze on a city rooftop, distant traffic",
+    7.0
+   ],
+   "room_tone": [
+    "quiet indoor room tone in the evening, faint distant city hum, no voices",
+    12.5
+   ],
+   "music": [
+    "playful quirky cartoon background music, pizzicato strings, glockenspiel and soft bass, light and curious, 110 bpm, no vocals",
+    17.0
+   ]
+  },
+  "events": [
+   ["S1", "deep_water", 0.12, "onset", "S4"],
+   ["S1+2", "blip", 0.28],
+   ["S3+20", "blip", 0.3],
+   ["S4", "fire_crackle", 0.22, "peak", "S7"],
+   ["S5+2", "blip", 0.28],
+   ["S6+4", "cat_chirp", 0.15],
+   ["S7+9", "blip", 0.28],
+   ["S9+2", "title_boom", 0.5, "peak"],
+   ["S9+6", "roof_wind", 0.16, "onset", "S10"],
+   ["S10", "deep_water", 0.12, "onset", "S12"],
+   ["S12+18", "buzzer", 0.28],
+   ["S12+202", "switch_off", 0.32],
+   ["S13", "drone_hit", 0.45, "peak"],
+   ["S14+128", "pop", 0.3],
+   ["S15+80", "buzzer", 0.18],
+   ["S16", "room_tone", 0.08, "onset", "S18"],
+   ["S16+18", "power_down", 0.14],
+   ["S18+14", "sparkle", 0.2],
+   ["S18", "roof_wind", 0.12, "onset", "S19+150"]
+  ],
+  "repeats": [
+   {
+    "at": "S13+14",
+    "clip": "counter_tick",
+    "n": 2,
+    "every": 48,
+    "gain": [0.07, 0.11],
+    "pitch": [0.95, 1.1]
+   }
+  ],
+  "music": {
+   "clip": "music",
+   "from": "S10",
+   "until": "S13"
+  },
+  "levels": {
+   "sfx_lu": -4,
+   "music_lu": -12
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "slug": "gravity-half",
+ "title": "WHAT IF GRAVITY HALVED EVERY MINUTE?",
+ "fps": 30,
+ "total": 762,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 27,
+   "t0": 0,
+   "t1": 27,
+   "line": "You jump."
+  },
+  {
+   "shot": "S2",
+   "a": 27,
+   "b": 77,
+   "t0": 0,
+   "t1": 50,
+   "line": "Way too high. Gravity just"
+  },
+  {
+   "shot": "S3",
+   "a": 77,
+   "b": 117,
+   "t0": 0,
+   "t1": 40,
+   "line": "halved. A minute"
+  },
+  {
+   "shot": "S4",
+   "a": 117,
+   "b": 201,
+   "t0": 0,
+   "t1": 84,
+   "line": "later, the cat lands on the ceiling. A minute after,"
+  },
+  {
+   "shot": "S5",
+   "a": 201,
+   "b": 258,
+   "t0": 0,
+   "t1": 57,
+   "line": "the water floats out of the glass."
+  },
+  {
+   "shot": "S6",
+   "a": 258,
+   "b": 324,
+   "t0": 0,
+   "t1": 66,
+   "line": "What if gravity halved every minute?"
+  },
+  {
+   "shot": "S7",
+   "a": 324,
+   "b": 441,
+   "t0": 0,
+   "t1": 117,
+   "line": "Ten minutes in, it's a thousandth. Everything floats. One"
+  },
+  {
+   "shot": "S8",
+   "a": 441,
+   "b": 573,
+   "t0": 0,
+   "t1": 132,
+   "line": "catch: the air is only here because gravity holds it down. It"
+  },
+  {
+   "shot": "S9",
+   "a": 573,
+   "b": 639,
+   "t0": 0,
+   "t1": 66,
+   "line": "leaks into space. So how"
+  },
+  {
+   "shot": "S10",
+   "a": 639,
+   "b": 668,
+   "t0": 0,
+   "t1": 29,
+   "line": "long can you hold"
+  },
+  {
+   "shot": "S11",
+   "a": 668,
+   "b": 762,
+   "t0": 0,
+   "t1": 94,
+   "line": "your world down?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium",
+   "key": 8,
+   "len": 27,
+   "first": 0,
+   "line": "You jump.",
+   "note": "Pip crouches to jump in the middle of the kitchen, then launches up out of frame; the dust he leaves behind starts to drift up"
+  },
+  {
+   "id": "S2",
+   "size": "insert, low angle",
+   "key": 16,
+   "len": 50,
+   "first": 27,
+   "line": "Way too high. Gravity just",
+   "note": "looking up along the cabinet fronts: Pip's sneakers hang in frame just below the ceiling, toes pointing down, far too high"
+  },
+  {
+   "id": "S3",
+   "size": "close-up",
+   "key": 20,
+   "len": 40,
+   "first": 77,
+   "line": "halved. A minute",
+   "note": "Pip floating, delighted, hair and hoodie strings drifting up; the GRAVITY: 0.5 G chip pops beside his head"
+  },
+  {
+   "id": "S4",
+   "size": "wide, high angle",
+   "key": 20,
+   "len": 84,
+   "first": 117,
+   "line": "later, the cat lands on the ceiling. A minute after,",
+   "note": "the cat crouched upside-down on the ceiling in the middle of the frame, staring straight down at camera; a mug drifts past"
+  },
+  {
+   "id": "S5",
+   "size": "macro insert",
+   "key": 22,
+   "len": 57,
+   "first": 201,
+   "line": "the water floats out of the glass.",
+   "note": "a tipped glass on the island top: the water climbs out of it in fat wobbling blobs and rises"
+  },
+  {
+   "id": "S6",
+   "size": "title, wide",
+   "key": 40,
+   "len": 66,
+   "first": 258,
+   "line": "What if gravity halved every minute?",
+   "note": "the premise over the dusk city: Pip floats cross-legged in mid-air above the parapet, perfectly level with nothing"
+  },
+  {
+   "id": "S7",
+   "size": "wide",
+   "key": 26,
+   "len": 117,
+   "first": 324,
+   "line": "Ten minutes in, it's a thousandth. Everything floats. One",
+   "note": "everything floats: leaves, a bicycle, laundry off a line, the cat, all rising slowly past Pip; ten halvings deep, nothing touches the ground"
+  },
+  {
+   "id": "S8",
+   "size": "schematic",
+   "key": 34,
+   "len": 132,
+   "first": 441,
+   "line": "catch: the air is only here because gravity holds it down. It",
+   "note": "the atmosphere in line drawing: a ground line, a band of air dots, and a g-gauge halving stepwise; each halving, the band puffs higher and thinner"
+  },
+  {
+   "id": "S9",
+   "size": "schematic, extreme close",
+   "key": 24,
+   "len": 66,
+   "first": 573,
+   "line": "leaks into space. So how",
+   "note": "the top edge of the sky: air dots stream up through it and out, an arrow to the words INTO SPACE"
+  },
+  {
+   "id": "S10",
+   "size": "close-up",
+   "key": 8,
+   "len": 29,
+   "first": 639,
+   "line": "long can you hold",
+   "note": "Pip's mitten around a lamppost, holding him down; the fingers open one by one"
+  },
+  {
+   "id": "S11",
+   "size": "wide, low angle",
+   "key": 30,
+   "len": 94,
+   "first": 668,
+   "line": "your world down?",
+   "note": "Pip drifts up into the starfield above the shrinking rooftop, unhurried; the question hangs with him"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flash",
+   "color": "#DDF2FF",
+   "o": 0.3,
+   "f": 87
+  },
+  {
+   "kind": "flash",
+   "color": "#FFF3DC",
+   "f": 258
+  },
+  {
+   "kind": "shake",
+   "len": 7,
+   "amp": 5,
+   "f": 463
+  },
+  {
+   "kind": "flash",
+   "color": "#C8E8FF",
+   "o": 0.25,
+   "f": 581
+  },
+  {
+   "kind": "flash",
+   "color": "#FFDDAA",
+   "o": 0.28,
+   "f": 682
+  }
+ ],
+ "audio": {
+  "voice": "gravity-half/voice.wav",
+  "sfx": "gravity-half/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.3335,
+  "music": "gravity-half/music.wav",
+  "musicVol": 0.0898
+ }
+}

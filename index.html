@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTH2101 &middot; Question Banks &amp; Solutions</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#fafafa;
+    --surface:#ffffff;
+    --border:#e5e5e5;
+    --ink:#0a0a0a;
+    --muted:#555555;
+    --soft:#999999;
+    --radius:16px;
+    --ease:cubic-bezier(0.25,1,0.35,1);
+    --ease-out:cubic-bezier(0.16,1,0.3,1);
+    --dur:0.7s;
+    --glow:rgba(255,255,255,0.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.preload{overflow:hidden;}
+  .container{max-width:900px;margin:0 auto;padding:40px 20px;opacity:0;animation:fadeIn 0.8s var(--ease) forwards;}
+  header{text-align:center;margin-bottom:72px;padding:0 4px;}
+  .brand{font-size:2.6rem;letter-spacing:-0.03em;color:var(--ink);font-weight:700;display:block;animation:fadeInUp 0.9s var(--ease) both;}
+  .brand em{font-style:normal;font-weight:400;color:var(--soft);}
+  .sub{color:var(--muted);font-size:1.08rem;margin-top:14px;animation:fadeInUp 0.9s var(--ease) both 0.12s;}
+  .total{margin:24px 0 60px 0;font-size:1.2rem;color:var(--ink);font-weight:700;letter-spacing:-0.01em;animation:fadeInUp 0.9s var(--ease) both 0.24s;}
+  .total b{color:#000;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;}
+  .card{
+    position:relative;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:34px 28px;text-decoration:none;color:inherit;
+    overflow:hidden;display:block;transition:transform 0.5s var(--ease),box-shadow 0.5s var(--ease),border-color 0.5s var(--ease);
+    will-change:transform,box-shadow;
+    animation:fadeInUp 0.9s var(--ease) both;
+    opacity:0;transform:translateY(30px);
+  }
+  .card.show{opacity:1;transform:none;}
+  .card::before{
+    content:"";position:absolute;inset:0 0 0 0;border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,0.6)0%,rgba(255,255,255,0)55%,rgba(0,0,0,0.02)100%);
+    opacity:0;transition:opacity 0.5s var(--ease);pointer-events:none;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 32px 64px -8px rgba(0,0,0,0.08);
+    border-color:#c9c9c9;
+  }
+  .card:hover::before{opacity:1;}
+  .card:active{transform:translateY(-2px) scale(0.996);}
+
+  .cat{display:inline-block;font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:#333;border:1px solid #d9d9d9;padding:5px 12px;border-radius:22px;margin-bottom:16px;font-weight:700;transition:all 0.4s var(--ease);}
+  .card:hover .cat{border-color:#0a0a0a;color:#0a0a0a;background:#0a0a0a;color:#fff;}
+  .card h2{font-size:1.3rem;letter-spacing:-0.01em;margin-bottom:10px;color:var(--ink);font-weight:700;}
+  .card p{color:var(--muted);font-size:0.92rem;margin-bottom:18px;line-height:1.55;}
+  .count{font-size:0.9rem;color:var(--ink);font-weight:800;letter-spacing:-0.02em;}
+  .author{position:absolute;bottom:22px;right:28px;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:#777;}
+
+  .backbar{display:flex;align-items:center;gap:10px;margin-bottom:56px;animation:fadeInUp 0.9s var(--ease) both 0.08s;}
+  .back{color:#444;text-decoration:none;font-size:0.92rem;font-weight:700;transition:color 0.35s var(--ease);border-bottom:1px solid transparent;padding-bottom:2px;}
+  .back:hover{color:#000;border-bottom-color:#000;}
+  .back::before{content:"\2190";font-size:1.05em;display:inline-block;margin-right:6px;}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease);}
+  .reveal.show{opacity:1;transform:none;}
+
+  footer{margin-top:100px;padding:36px 0;border-top:1px solid var(--border);color:var(--soft);font-size:0.78rem;text-align:center;letter-spacing:0.04em;text-transform:uppercase;animation:fadeInUp 0.9s var(--ease) both 0.36s;}
+
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+  .chip-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;margin-bottom:34px;scrollbar-width:none;animation:fadeInUp 0.9s var(--ease) both 0.18s;}
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;background:#f5f5f5;color:#0a0a0a;padding:7px 16px;border-radius:24px;font-size:0.78rem;font-weight:800;letter-spacing:0.05em;border:1px solid #e0e0e0;white-space:noop;}
+
+  @media(max-width:560px){.container{padding:24px 16px}.brand{font-size:2rem}.card{padding:26px 20px}}
+</style>
+</head>
+<body class="preload">
+<div class="container">
+  <header>
+    <span class="brand">MTH2101 <em>&middot; Solutions Portal</em></span>
+    <p class="sub">HIT, Kolkata &middot; 152 practice questions across 5 chapters &middot; Step-by-step, exam-centric solutions</p>
+  </header>
+  <div class="total">152 Questions &middot; 5 Chapters</div>
+  <nav class="backbar"><a class="back" href="#" onclick="history.back();return false;">Return</a></nav>
+
+  <div class="chip-row reveal">
+    <span class="chip">Fourier Transform &middot; 33 Q</span>
+    <span class="chip">Fourier Series &middot; 42 Q</span>
+    <span class="chip">Residue Theorem &amp; Series &middot; 19 Q</span>
+    <span class="chip">Complex Integration &middot; 18 Q</span>
+    <span class="chip">Complex Variables &middot; 40 Q</span>
+  </div>
+
+  <div class="grid">
+    <a href="chapter1_fourier_transform.html" class="card reveal">
+      <span class="cat">Chapter 1</span>
+      <h2>Fourier Transform</h2>
+      <p>Piecewise transforms &middot; Sine &amp; Cosine transforms &middot; Properties &middot; Convolution &middot; Parseval's Identity</p>
+      <span class="count">33 Questions</span><span class="author">SG</span>
+    </a>
+    <a href="chapter2_fourier_series.html" class="card reveal">
+      <span class="cat">Chapter 2</span>
+      <h2>Fourier Series</h2>
+      <p>Orthogonality &middot; Radius of convergence &middot; Series determination &middot; Half-range series &middot; Parseval's Identity</p>
+      <span class="count">42 Questions</span><span class="author">SG</span>
+    </a>
+    <a href="chapter3_residue_theorem.html" class="card reveal">
+      <span class="cat">Chapter 3</span>
+      <h2>Residue Theorem &amp; Series</h2>
+      <p>Singularities &middot; Taylor &amp; Laurent series &middot; Residue theorem applications</p>
+      <span class="count">19 Questions</span><span class="author">RB</span>
+    </a>
+    <a href="chapter4_complex_integration.html" class="card reveal">
+      <span class="cat">Chapter 4</span>
+      <h2>Complex Integration</h2>
+      <p>Cauchy-Goursat &middot; Cauchy's Integral Formula &middot; Residue theorem</p>
+      <span class="count">18 Questions</span><span class="author">RB</span>
+    </a>
+    <a href="chapter5_complex_variables.html" class="card reveal">
+      <span class="cat">Chapter 5</span>
+      <h2>Complex Variables</h2>
+      <p>Continuity &amp; differentiability &middot; Harmonic functions &middot; Analytic functions &middot; Stereographic projection &middot; Conformal mapping &middot; Milne-Thompson</p>
+      <span class="count">40 Questions</span><span class="author">RB</span>
+    </a>
+  </div>
+
+  <footer>&copy; 2026 MTH2101 Solutions Portal &middot; Built from HIT Portal Study Materials</footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.body.classList.remove('preload');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -80px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click',function(e){
+      const r=this.getBoundingClientRect();
+      const x=e.clientX-r.left;const y=e.clientY-r.top;
+      const ripple=document.createElement('span');
+      ripple.style.position='absolute';ripple.style.left=x+'px';ripple.style.top=y+'px';
+      ripple.style.width='0';ripple.style.height='0';
+      ripple.style.background='rgba(0,0,0,0.10)';ripple.style.borderRadius='50%';
+      ripple.style.transform='translate(-50%,-50%) scale(0)';
+      ripple.style.transition='width 0.6s var(--ease),height 0.6s var(--ease),opacity 0.6s var(--ease),transform 0.6s var(--ease)';
+      ripple.style.pointerEvents='none';ripple.style.zIndex=10;
+      this.appendChild(ripple);
+      requestAnimationFrame(()=>{
+        const d=Math.max(r.width,r.height)*1.4;
+        ripple.style.width=d+'px';ripple.style.height=d+'px';
+        ripple.style.opacity='0';ripple.style.transform='translate(-50%,-50%) scale(1)';
+      });
+      setTimeout(()=>ripple.remove(),700);
+    });
+  });
+});
+</script>
+</body>
+</html>

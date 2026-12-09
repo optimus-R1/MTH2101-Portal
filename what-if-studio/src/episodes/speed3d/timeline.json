@@ -1,0 +1,709 @@
+{
+ "slug": "speed3d",
+ "title": "ISHOWSPEED FOR ONE DAY",
+ "fps": 30,
+ "total": 2102,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 82,
+   "t0": 0,
+   "t1": 82,
+   "line": "What if you became IShowSpeed for one day?"
+  },
+  {
+   "shot": "S1b",
+   "a": 82,
+   "b": 151,
+   "t0": 0,
+   "t1": 69,
+   "line": "Your alarm hasn't even finished ringing— and"
+  },
+  {
+   "shot": "S1c",
+   "a": 151,
+   "b": 226,
+   "t0": 0,
+   "t1": 75,
+   "line": "the stream is already at forty thousand viewers."
+  },
+  {
+   "shot": "S2",
+   "a": 226,
+   "b": 290,
+   "t0": 0,
+   "t1": 64,
+   "line": "You're not even awake. Chat already"
+  },
+  {
+   "shot": "S2b",
+   "a": 290,
+   "b": 331,
+   "t0": 0,
+   "t1": 41,
+   "line": "clipped it. You say'"
+  },
+  {
+   "shot": "S3",
+   "a": 331,
+   "b": 400,
+   "t0": 0,
+   "t1": 69,
+   "line": "good morning.' Chat reacts like you just"
+  },
+  {
+   "shot": "S3b",
+   "a": 400,
+   "b": 466,
+   "t0": 0,
+   "t1": 66,
+   "line": "scored in a World Cup final. One"
+  },
+  {
+   "shot": "S4",
+   "a": 466,
+   "b": 499,
+   "t0": 0,
+   "t1": 33,
+   "line": "sip of juice—"
+  },
+  {
+   "shot": "S4b",
+   "a": 499,
+   "b": 556,
+   "t0": 0,
+   "t1": 57,
+   "line": "instant taste-test replay.",
+   "look": "replay"
+  },
+  {
+   "shot": "S5",
+   "a": 556,
+   "b": 620,
+   "t0": 0,
+   "t1": 64,
+   "line": "You step outside for a calm walk."
+  },
+  {
+   "shot": "S5b",
+   "a": 620,
+   "b": 655,
+   "t0": 0,
+   "t1": 35,
+   "line": "Three seconds."
+  },
+  {
+   "shot": "S6",
+   "a": 655,
+   "b": 709,
+   "t0": 0,
+   "t1": 54,
+   "line": "Phones up. Your calm walk is"
+  },
+  {
+   "shot": "S6b",
+   "a": 709,
+   "b": 764,
+   "t0": 0,
+   "t1": 55,
+   "line": "now an IRL stream."
+  },
+  {
+   "shot": "S7",
+   "a": 764,
+   "b": 826,
+   "t0": 0,
+   "t1": 62,
+   "line": "Someone says' football.' You're"
+  },
+  {
+   "shot": "S7b",
+   "a": 826,
+   "b": 874,
+   "t0": 0,
+   "t1": 48,
+   "line": "already at the pitch."
+  },
+  {
+   "shot": "S8",
+   "a": 874,
+   "b": 939,
+   "t0": 0,
+   "t1": 65,
+   "line": "You celebrate every goal like you just won"
+  },
+  {
+   "shot": "S8b",
+   "a": 939,
+   "b": 965,
+   "t0": 0,
+   "t1": 26,
+   "line": "the planet."
+  },
+  {
+   "shot": "S9",
+   "a": 965,
+   "b": 992,
+   "t0": 0,
+   "t1": 27,
+   "line": "Miss one?"
+  },
+  {
+   "shot": "S9b",
+   "a": 992,
+   "b": 1035,
+   "t0": 0,
+   "t1": 43,
+   "line": "Dramatic replay.",
+   "look": "replay"
+  },
+  {
+   "shot": "S10",
+   "a": 1035,
+   "b": 1101,
+   "t0": 0,
+   "t1": 66,
+   "line": "Then: a tiny local snack."
+  },
+  {
+   "shot": "S10b",
+   "a": 1101,
+   "b": 1143,
+   "t0": 0,
+   "t1": 42,
+   "line": "First bite— shock."
+  },
+  {
+   "shot": "S11",
+   "a": 1143,
+   "b": 1210,
+   "t0": 0,
+   "t1": 67,
+   "line": "Second bite— dance. Chat spams"
+  },
+  {
+   "shot": "S11b",
+   "a": 1210,
+   "b": 1293,
+   "t0": 0,
+   "t1": 83,
+   "line": "emojis. Loudest review ever."
+  },
+  {
+   "shot": "S12",
+   "a": 1293,
+   "b": 1376,
+   "t0": 0,
+   "t1": 83,
+   "line": "At sunset you say, ' Stream's over.'"
+  },
+  {
+   "shot": "S12b",
+   "a": 1376,
+   "b": 1469,
+   "t0": 0,
+   "t1": 93,
+   "line": "Chat says, ' One more minute.' One minute becomes"
+  },
+  {
+   "shot": "S13",
+   "a": 1469,
+   "b": 1490,
+   "t0": 0,
+   "t1": 21,
+   "line": "a tour,"
+  },
+  {
+   "shot": "S13b",
+   "a": 1490,
+   "b": 1518,
+   "t0": 0,
+   "t1": 28,
+   "line": "a rematch,"
+  },
+  {
+   "shot": "S13c",
+   "a": 1518,
+   "b": 1571,
+   "t0": 0,
+   "t1": 53,
+   "line": "a dance— and three more' last"
+  },
+  {
+   "shot": "S14",
+   "a": 1571,
+   "b": 1603,
+   "t0": 0,
+   "t1": 32,
+   "line": "streams.'"
+  },
+  {
+   "shot": "S15",
+   "a": 1603,
+   "b": 1683,
+   "t0": 0,
+   "t1": 80,
+   "line": "By midnight, you're a puddle on the bed. Chat's still"
+  },
+  {
+   "shot": "S16",
+   "a": 1683,
+   "b": 1729,
+   "t0": 0,
+   "t1": 46,
+   "line": "awake. So:"
+  },
+  {
+   "shot": "S17",
+   "a": 1729,
+   "b": 1775,
+   "t0": 0,
+   "t1": 46,
+   "line": "stream on, or nap?"
+  },
+  {
+   "shot": "S18",
+   "a": 1775,
+   "b": 2102,
+   "t0": 0,
+   "t1": 327,
+   "line": "Tell me in the comments."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "close, the dark room",
+   "key": 12,
+   "len": 82,
+   "first": 0,
+   "line": "What if you became IShowSpeed for one day?",
+   "note": "title stamps in over a dark bedroom, the HUD waking up around it"
+  },
+  {
+   "id": "S1b",
+   "size": "macro, the alarm",
+   "key": 26,
+   "len": 69,
+   "first": 82,
+   "line": "Your alarm hasn't even finished ringing— and",
+   "note": "the alarm blares in the foreground, the room soft behind it"
+  },
+  {
+   "id": "S1c",
+   "size": "insert, the phone",
+   "key": 20,
+   "len": 75,
+   "first": 151,
+   "line": "the stream is already at forty thousand viewers.",
+   "note": "the phone screen fills the frame: LIVE, the counter climbing, chat stacking"
+  },
+  {
+   "id": "S2",
+   "size": "close, half asleep",
+   "key": 26,
+   "len": 64,
+   "first": 226,
+   "line": "You're not even awake. Chat already",
+   "note": "half a face in the pillow, eyes shut, chat planes orbit at three depths"
+  },
+  {
+   "id": "S2b",
+   "size": "macro, chat wall",
+   "key": 18,
+   "len": 41,
+   "first": 290,
+   "line": "clipped it. You say'",
+   "note": "chat planes converge and stack: CLIPPED. The HUD races"
+  },
+  {
+   "id": "S3",
+   "size": "wide, stadium burst",
+   "key": 44,
+   "len": 69,
+   "first": 331,
+   "line": "good morning.' Chat reacts like you just",
+   "note": "'good morning' lands: confetti planes, a roaring stand, GOAL-style chat spam"
+  },
+  {
+   "id": "S3b",
+   "size": "insert, the jumbotron",
+   "key": 30,
+   "len": 66,
+   "first": 400,
+   "line": "scored in a World Cup final. One",
+   "note": "the screen flashes WORLD CUP FINAL - AT SAYING GOOD MORNING; fireworks"
+  },
+  {
+   "id": "S4",
+   "size": "macro, the juice",
+   "key": 30,
+   "len": 33,
+   "first": 466,
+   "line": "sip of juice—",
+   "note": "one slow sip, close, foreground glass sharp and the room soft behind"
+  },
+  {
+   "id": "S4b",
+   "size": "replay insert",
+   "key": 34,
+   "len": 57,
+   "first": 499,
+   "line": "instant taste-test replay.",
+   "note": "rewind: the sip replays with replay bars, scanline plane and a 9.8/10 FICTIONAL card"
+  },
+  {
+   "id": "S5",
+   "size": "wide, profile walk",
+   "key": 34,
+   "len": 64,
+   "first": 556,
+   "line": "You step outside for a calm walk.",
+   "note": "a calm walk: buildings far, sidewalk mid, him near, railing foreground - the truck shows the parallax"
+  },
+  {
+   "id": "S5b",
+   "size": "medium, the double-take",
+   "key": 26,
+   "len": 35,
+   "first": 620,
+   "line": "Three seconds.",
+   "note": "3 SECONDS LATER: he gasps - friendly fans at the end of the street"
+  },
+  {
+   "id": "S6",
+   "size": "wide, phones up",
+   "key": 36,
+   "len": 54,
+   "first": 655,
+   "line": "Phones up. Your calm walk is",
+   "note": "phones lift in a ring at several depths; everyone stays on the sidewalk"
+  },
+  {
+   "id": "S6b",
+   "size": "wide, IRL counter",
+   "key": 30,
+   "len": 55,
+   "first": 709,
+   "line": "now an IRL stream.",
+   "note": "the LIVE counter climbs in the HUD; HELLO bubbles pop at three depths"
+  },
+  {
+   "id": "S7",
+   "size": "medium, the mention",
+   "key": 26,
+   "len": 62,
+   "first": 764,
+   "line": "Someone says' football.' You're",
+   "note": "a friend mentions football in a speech bubble; heads turn"
+  },
+  {
+   "id": "S7b",
+   "size": "wide, the pitch",
+   "key": 34,
+   "len": 48,
+   "first": 826,
+   "line": "already at the pitch.",
+   "note": "a friendly penalty setup: ball on the spot, keeper ready, FRIENDLY SHOOTOUT chip"
+  },
+  {
+   "id": "S8",
+   "size": "wide, the knee-slide",
+   "key": 40,
+   "len": 65,
+   "first": 874,
+   "line": "You celebrate every goal like you just won",
+   "note": "the kick, the net ripples, GOAL; he knee-slides in celebration"
+  },
+  {
+   "id": "S8b",
+   "size": "medium, won the planet",
+   "key": 24,
+   "len": 26,
+   "first": 939,
+   "line": "the planet.",
+   "note": "arms wide, crowd planes roaring behind; WON THE PLANET stamp"
+  },
+  {
+   "id": "S9",
+   "size": "macro, the miss",
+   "key": 30,
+   "len": 27,
+   "first": 965,
+   "line": "Miss one?",
+   "note": "the next kick pings off the post and bounces away, comic and safe"
+  },
+  {
+   "id": "S9b",
+   "size": "replay insert",
+   "key": 36,
+   "len": 43,
+   "first": 992,
+   "line": "Dramatic replay.",
+   "note": "DRAMATIC REPLAY: the miss in slow motion, replay bars, FICTIONAL tag"
+  },
+  {
+   "id": "S10",
+   "size": "macro, the snack",
+   "key": 34,
+   "len": 66,
+   "first": 1035,
+   "line": "Then: a tiny local snack.",
+   "note": "the local snack lands on a plate far too big for it; steam of glory"
+  },
+  {
+   "id": "S10b",
+   "size": "close, first bite",
+   "key": 26,
+   "len": 42,
+   "first": 1101,
+   "line": "First bite— shock.",
+   "note": "first bite: shock; the shake; crumbs fly"
+  },
+  {
+   "id": "S11",
+   "size": "medium, the dance",
+   "key": 30,
+   "len": 67,
+   "first": 1143,
+   "line": "Second bite— dance. Chat spams",
+   "note": "second bite: a little dance; music notes drift at depth"
+  },
+  {
+   "id": "S11b",
+   "size": "medium, the meter",
+   "key": 40,
+   "len": 83,
+   "first": 1210,
+   "line": "emojis. Loudest review ever.",
+   "note": "chat spams emojis; the review meter pegs at MAX; a 10/10 sticker"
+  },
+  {
+   "id": "S12",
+   "size": "wide, sunset sign-off",
+   "key": 30,
+   "len": 83,
+   "first": 1293,
+   "line": "At sunset you say, ' Stream's over.'",
+   "note": "sunset; he waves: STREAM'S OVER; chat keeps rolling"
+  },
+  {
+   "id": "S12b",
+   "size": "medium, the begging",
+   "key": 34,
+   "len": 93,
+   "first": 1376,
+   "line": "Chat says, ' One more minute.' One minute becomes",
+   "note": "chat begs: ONE MORE MINUTE; he looks at the phone, torn"
+  },
+  {
+   "id": "S13",
+   "size": "medium, the tour",
+   "key": 12,
+   "len": 21,
+   "first": 1469,
+   "line": "a tour,",
+   "note": "one more minute becomes a night tour; he points at a glowing stall"
+  },
+  {
+   "id": "S13b",
+   "size": "medium, the rematch",
+   "key": 14,
+   "len": 28,
+   "first": 1490,
+   "line": "a rematch,",
+   "note": "REMATCH chip; the ball and the glove again"
+  },
+  {
+   "id": "S13c",
+   "size": "medium, the dance",
+   "key": 30,
+   "len": 53,
+   "first": 1518,
+   "line": "a dance— and three more' last",
+   "note": "a little dance under the streetlamp; notes drift"
+  },
+  {
+   "id": "S14",
+   "size": "macro, the counter",
+   "key": 16,
+   "len": 32,
+   "first": 1571,
+   "line": "streams.'",
+   "note": "LAST STREAMS: 4 ticks up in the HUD; chat still scrolling"
+  },
+  {
+   "id": "S15",
+   "size": "wide, the collapse",
+   "key": 34,
+   "len": 80,
+   "first": 1603,
+   "line": "By midnight, you're a puddle on the bed. Chat's still",
+   "note": "midnight; he flops backward onto the bed; the moon through the window"
+  },
+  {
+   "id": "S16",
+   "size": "close, chat glow",
+   "key": 34,
+   "len": 46,
+   "first": 1683,
+   "line": "awake. So:",
+   "note": "the phone glow lights his tired face; chat is still awake"
+  },
+  {
+   "id": "S17",
+   "size": "macro, the choice",
+   "key": 42,
+   "len": 46,
+   "first": 1729,
+   "line": "stream on, or nap?",
+   "note": "two glowing options at different depths: STREAM ON / TAKE THE NAP"
+  },
+  {
+   "id": "S18",
+   "size": "wide, end card",
+   "key": 50,
+   "len": 327,
+   "first": 1775,
+   "line": "Tell me in the comments.",
+   "note": "the end card rises: STREAM ON OR NAP? / TELL US IN THE COMMENTS / fictional note"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flash",
+   "color": "#FFE9C4",
+   "o": 0.5,
+   "f": 8
+  },
+  {
+   "kind": "shake",
+   "len": 10,
+   "amp": 11,
+   "f": 130
+  },
+  {
+   "kind": "flash",
+   "color": "#FF5A4E",
+   "o": 0.45,
+   "f": 209
+  },
+  {
+   "kind": "flash",
+   "color": "#FFD9A8",
+   "o": 0.6,
+   "f": 344
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 6,
+   "f": 344
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 4,
+   "f": 442
+  },
+  {
+   "kind": "flash",
+   "color": "#BFF3FF",
+   "o": 0.5,
+   "f": 533
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 5,
+   "f": 633
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE27A",
+   "o": 0.6,
+   "f": 903
+  },
+  {
+   "kind": "shake",
+   "len": 10,
+   "amp": 9,
+   "f": 903
+  },
+  {
+   "kind": "shake",
+   "len": 5,
+   "amp": 3,
+   "f": 969
+  },
+  {
+   "kind": "flash",
+   "color": "#BFF3FF",
+   "o": 0.5,
+   "f": 998
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 8,
+   "f": 1122
+  },
+  {
+   "kind": "flash",
+   "color": "#FFFFFF",
+   "o": 0.35,
+   "f": 1122
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 5,
+   "f": 1522
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 4,
+   "f": 1272
+  },
+  {
+   "kind": "flash",
+   "color": "#FFB86B",
+   "o": 0.4,
+   "f": 1297
+  },
+  {
+   "kind": "flash",
+   "color": "#FFE27A",
+   "o": 0.35,
+   "f": 1427
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 4,
+   "f": 1575
+  },
+  {
+   "kind": "shake",
+   "len": 8,
+   "amp": 6,
+   "f": 1607
+  },
+  {
+   "kind": "flash",
+   "color": "#9BF2FF",
+   "o": 0.3,
+   "f": 1607
+  }
+ ],
+ "audio": {
+  "voice": "speed3d/voice.wav",
+  "sfx": "speed3d/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.3335,
+  "music": "speed3d/music.wav",
+  "musicVol": 0.1079
+ }
+}

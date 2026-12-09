@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // FreeLLM API: a local OpenAI-compatible aggregator at http://127.0.0.1:31415.
+  // The credential lives in freellmapi.key next to this file (git-ignored) and is
+  // injected with {file:} substitution. Note: completions only work once upstream
+  // provider keys are added in the freellmapi dashboard — until then every model
+  // reports no_providers_configured. Select models with /models as freellmapi/<id>.
+  "providers": {
+    "freellmapi": {
+      "name": "FreeLLM API",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:31415/v1",
+        "apiKey": "{file:freellmapi.key}"
+      },
+      "models": {
+        "qwen2.5-32b-instruct": {
+          "name": "Qwen 2.5 32B Instruct",
+          "limit": { "context": 104800 }
+        },
+        "gpt-4o-mini": {
+          "name": "GPT 4o Mini",
+          "limit": { "context": 102400 }
+        },
+        "command-a": {
+          "name": "Command-A",
+          "limit": { "context": 104857 }
+        },
+        "ministral-3-8b": {
+          "name": "Ministral 3 8B",
+          "limit": { "context": 104857 }
+        },
+        "llama-3.2-3b": {
+          "name": "Llama 3.2 3B",
+          "limit": { "context": 102400 }
+        }
+      }
+    }
+  }
+}

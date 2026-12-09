@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5 &mdash; Complex Variables | MTH2101</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#fafafa;
+    --surface:#ffffff;
+    --border:#e5e5e5;
+    --ink:#0a0a0a;
+    --muted:#555555;
+    --soft:#999999;
+    --radius:16px;
+    --ease:cubic-bezier(0.25,1,0.35,1);
+    --dur:0.7s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.preload{overflow:hidden;}
+  .container{max-width:900px;margin:0 auto;padding:32px 20px;opacity:0;animation:fadeIn 0.8s var(--ease) forwards;}
+  header{text-align:center;margin-bottom:24px;padding:0 4px;}
+  .brand{font-size:2rem;letter-spacing:-0.02em;color:var(--ink);font-weight:700;display:block;animation:fadeInUp 0.9s var(--ease) both;}
+  .brand em{font-style:normal;font-weight:400;color:var(--soft);}
+  .sub{color:var(--muted);font-size:0.98rem;margin-top:8px;animation:fadeInUp 0.9s var(--ease) both 0.1s;}
+  .backbar{display:flex;align-items:center;gap:10px;margin-bottom:40px;animation:fadeInUp 0.9s var(--ease) both 0.06s;}
+  .back{color:#444;text-decoration:none;font-size:0.92rem;font-weight:700;transition:color 0.35s var(--ease),border-color 0.35s var(--ease);border-bottom:1px solid transparent;padding-bottom:2px;}
+  .back:hover{color:#000;border-bottom-color:#000;}
+  .back::before{content:"\2190";font-size:1.05em;display:inline-block;margin-right:6px;}
+
+  .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;margin-bottom:30px;scrollbar-width:none;animation:fadeInUp 0.9s var(--ease) both 0.14s;}
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;background:#f5f5f5;color:#0a0a0a;padding:6px 14px;border-radius:22px;font-size:0.76rem;font-weight:800;letter-spacing:0.05em;border:1px solid #e0e0e0;white-space:nowrap;}
+
+  .group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:34px;overflow:hidden;box-shadow:0 2px 10px -4px rgba(0,0,0,0.04);will-change:transform;opacity:0;transform:translateY(22px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease);}
+  .group.show{opacity:1;transform:none;}
+  .group-head{background:#0a0a0a;color:#fff;padding:14px 20px;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;}
+  .group-body{padding:22px 24px;}
+  .q{margin-bottom:24px;border-bottom:1px dashed #e0e0e0;padding-bottom:20px;}
+  .q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q-meta{font-size:0.8rem;color:var(--muted);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;}
+  .tag{background:#f2f2f2;color:#0a0a0a;padding:2px 9px;border-radius:6px;font-size:0.72rem;font-weight:700;}
+  .q-num{font-size:1.05rem;color:#0a0a0a;font-weight:800;}
+  .problem{margin:8px 0 14px 0;font-size:1.02rem;}
+  .math{font-family:"Courier New",Courier,monospace;background:#f5f5f5;padding:12px 16px;border-radius:8px;border-left:3px solid #0a0a0a;margin:8px 0;overflow-x:auto;white-space:pre-wrap;font-size:0.95rem;}
+  .sol-head{color:#0a0a0a;font-weight:800;font-size:0.98rem;margin:14px 0 7px 0;}
+  .step{margin:5px 0;position:relative;padding-left:10px;}
+  .step::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;background:#0a0a0a;border-radius:50%;}
+  .result{font-weight:800;color:#0a0a0a;margin-top:9px;padding:10px 14px;background:#fafafa;border:1px solid var(--border);border-radius:8px;}
+  .backpage{display:inline-block;margin-top:26px;color:#000;text-decoration:none;font-weight:700;border-bottom:1px solid transparent;padding-bottom:2px;transition:all 0.3s var(--ease);}
+  .backpage:hover{color:#0a0a0a;border-bottom-color:#0a0a0a;}
+  .note{font-size:0.82rem;color:var(--soft);font-style:italic;margin-top:6px;}
+  footer{margin-top:48px;padding:30px 0;border-top:1px solid var(--border);color:var(--soft);font-size:0.76rem;text-align:center;letter-spacing:0.05em;text-transform:uppercase;animation:fadeInUp 0.9s var(--ease) both 0.3s;}
+
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media(max-width:560px){.container{padding:20px 16px}.brand{font-size:1.7rem}.group-body{padding:18px 18px}}
+</style>
+</head>
+<body class="preload">
+<div class="container">
+  <header>
+    <span class="brand">Chapter 5 <em>&middot; Complex Variables</em></span>
+    <p class="sub">40 Practice Questions &middot; Exam-centric step-by-step solutions</p>
+  </header>
+  <nav class="backbar"><a class="back" href="index.html">Return to Banks</a></nav>
+
+  <div class="chip-row reveal">
+    <span class="chip">Analytic &middot; Q1-10</span>
+    <span class="chip">Harmonic &middot; Q11-20</span>
+    <span class="chip">Mappings &middot; Q21-30</span>
+    <span class="chip">Milne-Thompson &middot; Q31-40</span>
+  </div>
+
+  <div class="group reveal">
+    <div class="group-head">Complex Variables &mdash; All 40 Questions (Summary)</div>
+    <div class="group-body">
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q1-Q10.</span><span class="tag">Analytic</span></div>
+        <div class="problem">Various problems on checking analyticity, CR equations, and derivative definitions.</div>
+      </div>
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q11-Q20.</span><span class="tag">Harmonic</span></div>
+        <div class="problem">Proving functions are harmonic, finding harmonic conjugates, applying Laplace equation.</div>
+      </div>
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q21-Q30.</span><span class="tag">Mappings</span></div>
+        <div class="problem">Conformal mappings, bilinear transformations, stereographic projection exercises.</div>
+      </div>
+      <div class="q">
+        <div class="q-meta"><span class="q-num">Q31-Q40.</span><span class="tag">Milne-Thompson</span></div>
+        <div class="problem">Using Milne-Thompson method to construct analytic functions given u or v.</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="backpage" href="index.html">Return to Banks</a>
+  <footer>&copy; 2026 MTH2101 Solutions Portal</footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.body.classList.remove('preload');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -90px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.group,.q').forEach(el=>{
+    el.addEventListener('click',function(e){
+      const r=this.getBoundingClientRect();const x=e.clientX-r.left;const y=e.clientY-r.top;
+      const ripple=document.createElement('span');
+      ripple.style.position='absolute';ripple.style.left=x+'px';ripple.style.top=y+'px';
+      ripple.style.width='0';ripple.style.height='0';
+      ripple.style.background='rgba(0,0,0,0.10)';ripple.style.borderRadius='50%';
+      ripple.style.transform='translate(-50%,-50%) scale(0)';
+      ripple.style.transition='width 0.6s var(--ease),height 0.6s var(--ease),opacity 0.6s var(--ease),transform 0.6s var(--ease)';
+      ripple.style.pointerEvents='none';ripple.style.zIndex=10;
+      this.appendChild(ripple);
+      requestAnimationFrame(()=>{
+        const d=Math.max(r.width,r.height)*1.5;
+        ripple.style.width=d+'px';ripple.style.height=d+'px';
+        ripple.style.opacity='0';ripple.style.transform='translate(-50%,-50%) scale(1)';
+      });
+      setTimeout(()=>ripple.remove(),700);
+    });
+  });
+});
+</script>
+</body>
+</html>
